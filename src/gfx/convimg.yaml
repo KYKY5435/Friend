@@ -1,0 +1,118 @@
+palettes:
+  - name: game8
+    fixed-entries:
+      - color: {index: 0x0, r: 0x00, g: 0x00, b: 0x00} #black
+      - color: {index: 0x1, r: 0xff, g: 0xff, b: 0xff} #white
+      - color: {index: 2, hex: "#ecd485"} #default
+      - color: {index: 3, hex: "#949494"} #grey
+      - color: {index: 4, hex: "#a9a9a9"} #light grey
+      - color: {index: 5, hex: "#cab100"} #sand1
+      - color: {index: 6, hex: "#ffe000"} #sand2
+      - color: {index: 7, hex: "#0df625"} #lighter green
+      - color: {index: 8, hex: "#23d936"} #light green
+      - color: {index: 9, hex: "#44cc52"} #green
+      - color: {index: 10, hex: "#2094b3"} #blue1
+      - color: {index: 11, hex: "#00b5e6"} #blue2
+      - color: {index: 12, hex: "#3380fc"} #blue3
+      - color: {index: 13, hex: "#18c8f7"} #blue4
+  - name: titlep
+    fixed-entries:
+      - color: {index: 0, hex: "#000000"}
+      - color: {index: 1, hex: "#2b2b2b"}
+      - color: {index: 2, hex: "#3b3b3b"}
+      - color: {index: 3, hex: "#4b4b4b"}
+      - color: {index: 4, hex: "#5b5b5b"}
+      - color: {index: 5, hex: "#6e6e6e"}
+      - color: {index: 6, hex: "#7f7f7f"}
+      - color: {index: 7, hex: "#979797"}
+      - color: {index: 8, hex: "#870000"}
+      - color: {index: 9, hex: "#a20707"}
+      - color: {index: 10, hex: "#a51717"}
+      - color: {index: 11, hex: "#aa2f2f"}
+      - color: {index: 12, hex: "#ad3a3a"}
+      - color: {index: 13, hex: "#b24f4f"}
+      - color: {index: 14, hex: "#b66767"} # lol 67
+  - name: titlep_PRECOMPILE
+    fixed-entries:
+      - color: {index: 240, hex: "#000000"}
+      - color: {index: 241, hex: "#2b2b2b"}
+      - color: {index: 242, hex: "#3b3b3b"}
+      - color: {index: 243, hex: "#4b4b4b"}
+      - color: {index: 244, hex: "#5b5b5b"}
+      - color: {index: 245, hex: "#6e6e6e"}
+      - color: {index: 246, hex: "#7f7f7f"}
+      - color: {index: 247, hex: "#979797"}
+      - color: {index: 248, hex: "#870000"}
+      - color: {index: 249, hex: "#a20707"}
+      - color: {index: 250, hex: "#a51717"}
+      - color: {index: 251, hex: "#aa2f2f"}
+      - color: {index: 252, hex: "#ad3a3a"}
+      - color: {index: 253, hex: "#b24f4f"}
+      - color: {index: 254, hex: "#b66767"} # lol 67
+  - name: saveselectp
+    fixed-entries:
+      - color: {index: 0, hex: "#000000"}
+      - color: {index: 1, hex: "#ffffff"}
+
+      - color: {index: 2, hex: "#ff5774"} #r
+      - color: {index: 3, hex: "#fdaf40"} #o
+      - color: {index: 4, hex: "#fef364"} #y
+      - color: {index: 5, hex: "#29e64d"} #g
+      - color: {index: 6, hex: "#339afc"} #b
+      - color: {index: 7, hex: "#5be9b7"} #teal
+      - color: {index: 8, hex: "#ba68c8"} #p
+      - color: {index: 9, hex: "#6d4c41"} #brown?
+
+      - color: {index: 10, hex: "#949494"}
+      - color: {index: 11, hex: "#a9a9a9"}
+
+      - color: {index: 12, hex: "#ff00ff"} #pink
+  
+converts:
+  - name: title_anim
+    palette: titlep_PRECOMPILE
+    transparent-color-index: 0xff
+    tilesets:
+      tile-width: 55
+      tile-height: 44
+      images:
+        - title_anim.png
+  - name: title_static
+    palette: titlep_PRECOMPILE
+    transparent-color-index: 0xff
+    images:
+      - title_static.png
+  - name: saveselect
+    palette: saveselectp
+    transparent-color-index: 0xff
+    images:
+      - scroll.png
+      - scroll_bar.png
+  - name: gameTiles
+    palette: game8
+    transparent-color-index: 0xff
+    tilesets:
+      tile-width: 16
+      tile-height: 16
+      images:
+        - gameTiles.png
+  - name: gameSprites
+    palette: game8
+    transparent-color-index: 0xff
+    images:
+      - cursor.png
+
+
+outputs:
+  - type: c
+    include-file: gfx.h
+    palettes:
+      - game8
+      - titlep
+      - saveselectp
+    converts:
+      - title_static
+      - title_anim
+      - gameTiles
+      - gameSprites
+      - saveselect
