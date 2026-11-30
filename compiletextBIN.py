@@ -3,6 +3,7 @@ Used to create appvars and such
 """
 
 import struct
+import os
 
 words = {
         "input":[ 
@@ -29,27 +30,47 @@ def capitlize(items):
     return temp
 
 def pack(items, path):
-    print(len(items))
+    stringsarr=[]
+    stringscounts=[]
+    for key,value in items.items():
+        stringsarr.extend(value)
+        stringscounts.append(value)
+        print(key)
+        print(len(value))
+    print(len(stringsarr)) #["","","",""]
     
     data=[]
-    pos=2 + 2 * len(items)
+    pos=2 + 2 * len(stringsarr)
     offsets=[]
     
-    for i in items:
-        for s in i:
-            #fix later
-            data.append(s.encode("ascii") + b"\0" for s in i) ##do items in char
+    for s in stringsarr:
+        data.append(s.encode("ascii") + b"\0") ##do items in char
     for d in data:
         offsets.append(pos)
         pos += len(d)
     with open(path, "wb") as f:
-        f.write(struct.pack("<H", len(items)))
+        f.write(struct.pack("<H", len(stringsarr)))
         for o in offsets:
             f.write(struct.pack("<H", o))
         f.write(b"".join(data))
+    
+    #define in cpp
+    
+    with open("src/appvar_lengths.cpp", "a") as f:
+    f.write(f"const uint8_t {path[:-3]}[] = {{\n")
+    for item in my_list:
+        f.write(f"  {item},\n")
+    f.write("};\n")
+        
 
     ## at the end it will be the {positions of strings, strings}
     ## WILL NEED TO BE UPDATED FOR OUTPUT FOR OBVIOUS REASONS
+
+#redefine cpp
+try:
+    os.remove("src/appvar_lengths.cpp")
+except FileNotFoundError:
+    print("appvar_lengths.cpp no exist")
 
 pack(capitlize(words["input"]),"FDINPUT.bin")
 pack(words["output"],"FDOUTPUT.bin")
