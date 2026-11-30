@@ -57,7 +57,7 @@ def pack(items, path):
     #define in cpp
     
     with open("src/appvar_lengths.cpp", "a") as f:
-    f.write(f"const uint8_t {path[:-3]}[] = {{\n")
+    f.write(f"const uint8_t {path[:-4]}[] = {{\n")
     for item in my_list:
         f.write(f"  {item},\n")
     f.write("};\n")
