@@ -57,10 +57,10 @@ def pack(items, path):
     #define in cpp
     
     with open("src/appvar_lengths.cpp", "a") as f:
-    f.write(f"const uint8_t {path[:-4]}[] = {{\n")
-    for item in my_list:
-        f.write(f"  {item},\n")
-    f.write("};\n")
+        f.write(f"const uint8_t {path[:-4]}[] = {{\n")
+        for item in my_list:
+            f.write(f"  {item},\n")
+        f.write("};\n\n")
         
 
     ## at the end it will be the {positions of strings, strings}
@@ -71,6 +71,18 @@ try:
     os.remove("src/appvar_lengths.cpp")
 except FileNotFoundError:
     print("appvar_lengths.cpp no exist")
+
+with open("src/appvar_lengths.cpp", "a") as f:
+    f.write(f"""
+#include <string.h>
+#include <stdint.h>
+
+enum class Sentences: uint8_t
+{{
+    {list(words["input"])[1]} = 0,
+    {s+",\n" for s in list(words["input"])[2:]}
+}};
+""")
 
 pack(capitlize(words["input"]),"FDINPUT.bin")
 pack(words["output"],"FDOUTPUT.bin")
