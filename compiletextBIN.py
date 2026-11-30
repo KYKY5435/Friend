@@ -4,8 +4,12 @@ Used to create appvars and such
 
 import struct
 
-words = {"hello":[[
-"HI", "HELLO", "hey", "hiya", "yo", "sup", "hola", "howdy", "heya", "greetings", "hewwo", "henlo"],[
+words = {
+        "input":[ 
+            "hello": [
+"HI", "HELLO", "hey", "hiya", "yo", "sup", "hola", "howdy", "heya", "greetings", "hewwo", "henlo"]
+    ],  "output": [ 
+            "hello": [
     "hi {n}! so happy you're here :3",
     "heyyy {n}! what are we up to today?",
     "hello hello! i was just blinking at the wall, you came at the perfect time.",
@@ -19,13 +23,22 @@ words = {"hello":[[
 ]]}
 
 def capitlize(items):
-    return [s.upper() for s in items]
+    temp=[]
+    for i in items:
+        temp.append([s.upper() for s in i])
+    return temp
 
 def pack(items, path):
-    print(items)
-    data = [s.encode("ascii") + b"\0" for s in items] ##do items in char
-    pos = 2 + 2 * len(items)
-    offsets = []
+    print(len(items))
+    
+    data=[]
+    pos=2 + 2 * len(items)
+    offsets=[]
+    
+    for i in items:
+        for s in i:
+            #fix later
+            data.append(s.encode("ascii") + b"\0" for s in i) ##do items in char
     for d in data:
         offsets.append(pos)
         pos += len(d)
@@ -38,5 +51,5 @@ def pack(items, path):
     ## at the end it will be the {positions of strings, strings}
     ## WILL NEED TO BE UPDATED FOR OUTPUT FOR OBVIOUS REASONS
 
-pack(capitlize(words["hello"][0]),"FDINPUT.bin")
-pack(words["hello"][1],"FDOUTPUT.bin")
+pack(capitlize(words["input"]),"FDINPUT.bin")
+pack(words["output"],"FDOUTPUT.bin")
