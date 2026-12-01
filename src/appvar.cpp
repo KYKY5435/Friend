@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include <fileioc.h>
 
+#include "appvar_lengths.h"
+
 // used for counting strings
 typedef struct
 {
@@ -56,7 +58,8 @@ Load string appvar table
 static bool table_load(const char *name, table_t *table)
 {
     uint8_t file = ti_Open(name, "r");
-    if (!file) return false;
+    if (!file)
+        return false;
     table->base = (const uint8_t *)ti_GetDataPtr(file);
     table->count = *(const uint16_t *)table->base;
 
@@ -73,6 +76,21 @@ static const char *table_get(const table_t *t, uint16_t i)
     return (const char *)(t->base + offsets[i]);               // returns string at offset
 }
 
+static uint8_t get_out_index(uint8_t string_found_index)
+{
+    Sentences index = {};
+    for (uint8_t a = 0; a < FDINPUT_pointer_len; a++)
+    {
+        if (a == FDINPUT_pointer_len-1 || string_found_index < FDINPUT_pointer[a+1])
+        {
+            dbg_printf("\nindex2: %u\n", a);
+            index = (Sentences)a;
+            break;
+        }
+    }
+
+    return (uint8_t)index;
+}
 /*
 Replay
 */
@@ -81,8 +99,12 @@ const char *get_reply(const char *input)
     for (uint16_t i = 0; i < input_table.count; i++)
     {
         if (strcmp(input, table_get(&input_table, i)) == 0)
+        {
             /*add ability to difficiate i for response back*/
-            return table_get(&output_table, rand() /*cause random*/ % output_table.count);
+            dbg_printf("\nindex1: %u\n", i);
+            uint8_t j = get_out_index(i);
+            return table_get(&output_table, FDOUTPUT_pointer[j] + rand() /*cause random*/ % FDOUTPUT_count[j]);
+        }
     }
     return NULL;
 }

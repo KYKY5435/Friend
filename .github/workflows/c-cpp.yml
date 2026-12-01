@@ -1,0 +1,51 @@
+name: Friend-build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      CEDEV_VERSION: v15.0  # bump this manually when refresh
+      CEDEV: ${{ github.workspace }}/CEdev
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cedev-cache
+        with:
+          path: ${{ env.CEDEV }}
+          key: cedev-linux-${{ env.CEDEV_VERSION }}
+      - name: Download CEdev toolchain
+        if: steps.cedev-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -L -o CEdev.tar.gz https://github.com/CE-Programming/toolchain/releases/download/${{ env.CEDEV_VERSION }}/CEdev-Linux.tar.gz
+          tar -xzf CEdev.tar.gz -C ${{ github.workspace }}
+      - name: Add CEdev to PATH
+        run: echo "${{ env.CEDEV }}/bin" >> "$GITHUB_PATH"
+      - name: Setup python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15' # my version
+          cache: 'pip' # not needed but oh well
+      - name: make clean
+        run: make clean
+      - name: make # does python
+        run: make
+      - name: Get date
+        id: date
+        run: echo "today=$(date +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ steps.date.outputs.today }}
+          path: |
+            ${{ github.workspace }}/bin/Friend.8xp
+            ${{ github.workspace }}/bin/FDINPUT.8xv
+            ${{ github.workspace }}/bin/FDOUTPUT.8xv 
+            ${{ github.workspace }}/LICENSE
+          # these files SHOULD *Technical*ly exist XD

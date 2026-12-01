@@ -13,6 +13,7 @@
 
 #include "appvar.h"
 #include "random.h"
+#include "appvar_lengths.h"
 
 static const char map[] = {
     [sk_Clear] = '\e',
