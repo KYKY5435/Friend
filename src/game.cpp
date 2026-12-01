@@ -57,6 +57,7 @@ void chat();
 void brain();
 tinystl::string getInput();
 void drawInput(tinystl::string buffer, uint8_t index);
+void drawOutput(tinystl::string output)
 
 void init()
 {
@@ -102,7 +103,7 @@ void chat()
         tinystl::string output(get_reply(input.c_str()));
         dbg_printf("input %s", input.c_str());
         dbg_printf("output %s", output.c_str());
-        gfx_PrintStringXY(output.c_str(), 0, 36);
+        drawOutput(output);
     }
 }
 
@@ -196,4 +197,19 @@ void drawInput(tinystl::string buffer, uint8_t index)
     gfx_PrintStringXY(buffer.c_str(), 0, 0);
     gfx_SetColor(0xf3);
     (index != 40) ? gfx_Rectangle_NoClip(index * 8, 0, 2, 8) : gfx_Rectangle_NoClip(312, 0, 8, 8);
+}
+
+void drawOutput(tinystl::string output) {
+    size_t len = strlen(output.c_str());
+    char chunk[41];
+
+    for (size_t i = 0; i < len; i += 40) {
+        size_t n = len - i < 40 ? len - i : 40;
+        memcpy(chunk, output.c_str() + i, n);
+        chunk[n] = '\0';
+
+        gfx_PrintStringXY(chunk, 0, 36+i/40);
+    }
+
+    return;
 }
