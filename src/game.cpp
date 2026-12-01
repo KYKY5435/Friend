@@ -57,7 +57,7 @@ void chat();
 void brain();
 tinystl::string getInput();
 void drawInput(tinystl::string buffer, uint8_t index);
-void drawOutput(tinystl::string output)
+void drawOutput(tinystl::string output);
 
 void init()
 {
@@ -208,7 +208,7 @@ void drawOutput(tinystl::string output) {
         memcpy(chunk, output.c_str() + i, n);
         chunk[n] = '\0';
 
-        gfx_PrintStringXY(chunk, 0, 36+i/40);
+        gfx_PrintStringXY(chunk, 0, 36+i/5);
     }
 
     return;
