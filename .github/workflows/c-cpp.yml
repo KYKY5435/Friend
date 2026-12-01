@@ -32,7 +32,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.15' # my version
-          cache: 'pip' # not needed but oh well
+          # cache: 'pip' # not needed but oh well
       - name: make clean
         run: make clean
       - name: make # does python
