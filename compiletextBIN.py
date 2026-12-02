@@ -24,6 +24,9 @@ words = {
             "sad": ["sad","depressed","lonely","cry","crying","upset","unhappy","down","miserable","hurt","anxious","anxiety","stressed","stress","worried","scared","afraid","panic","overwhelmed"],
             "happy": ["happy","excited","yay","great day","good day","proud","wonderful","fantastic","best day","joy","celebrate","woohoo","hooray"],
             "angry": ["angry","mad","furious","annoyed","irritated","frustrated","rage","pissed"],
+            "bored": ["bored","nothing to do","entertain me","im bored","so bored"],
+            "joke": ["joke","funny","make me laugh","tell me a joke","laugh","humor","lol","haha","lmao","hehe"],
+            "fun_fact": ["fact","facts","tell me something","teach me","did you know","trivia","random fact","something interesting","fun fact"],
         },  "output": { 
             "hello": [
                 "hi {n}! so happy you're here :3",
@@ -166,6 +169,63 @@ words = {
                  "i'm sorry something upset you. what happened?",
                  "try counting to ten. i'll count with you.",
                  "tough day? i'm on your side.",],
+            "bored": [
+                 "bored? let's play! ask me for a joke, riddle, or fact.",
+                 "we could play rock paper scissors. type rock, paper, or scissors!",
+                 "want a story? say tell me a story.",
+                 "try asking me to flip a coin or roll a dice.",
+                 "i can count to a number for you. try count to 10.",
+                 "ask me a riddle! i have a few.",
+                 "boredom is just creativity warming up. want to draw something?",
+                 "let's chat! tell me the weirdest thing you ate this week.",
+                 "hi bored, im cvbot",],
+            "joke": [
+                 "why did the calculator go to therapy? it had too many issues to process.",
+                 "what do you call a pixel with a hat? a pix-elite.",
+                 "i told my calculator a joke. it said it didn't get the point.",
+                 "why was six afraid of seven? because seven eight nine!",
+                 "what's a computer's favorite snack? microchips!",
+                 "why do programmers prefer dark mode? light attracts bugs.",
+                 "i would tell you a udp joke, but you might not get it.",
+                 "how do you comfort a js bug? you console it.",
+                 "why did the lua script go to school? to learn its tables.",
+                 "what do you call 8 hobbits? a hobbyte.",
+                 "parallel lines have so much in common. it's a shame they'll never meet.",
+                 "why was the math book sad? it had too many problems.",
+                 "what did zero say to eight? nice belt!",
+                 "i'm reading a book about anti-gravity. it's impossible to put down.",
+                 "why did the student eat his homework? the teacher said it was a piece of cake.",
+                 "what do you call a sleeping dinosaur? a dino-snore.",
+                 "i'd tell a construction joke, but i'm still working on it.",
+                 "what's a ghost's favorite fruit? boo-berries.",
+                 "why can't you trust stairs? they're always up to something.",
+                 "haha! okay okay, one more later, i'm saving my best material.",],
+            "fun_facts": [
+                 "fun fact: honey never spoils. archaeologists found edible honey in ancient tombs.",
+                 "octopuses have three hearts and blue blood!",
+                 "a day on venus is longer than its year.",
+                 "bananas are berries, but strawberries are not.",
+                 "the eiffel tower grows a few cm taller in summer because of heat.",
+                 "wombat poop is cube shaped. true story!",
+                 "there are more stars in the universe than grains of sand on earth.",
+                 "your calculator's screen has 320 by 240 pixels. i live in most of them!",
+                 "sharks are older than trees. they've been around 400+ million years.",
+                 "a group of flamingos is called a flamboyance.",
+                 "the shortest war in history lasted about 40 minutes.",
+                 "sound can't travel in space because there's no air to carry it.",
+                 "water can boil and freeze at the same time at the triple point.",
+                 "cats have a special reflective layer in their eyes that glows in the dark.",
+                 "lightning is about five times hotter than the surface of the sun.",
+                 "the human brain uses about 20 percent of your body's energy.",
+                 "there's a species of jellyfish that can revert to a baby stage.",
+                 "the number zero took centuries to be accepted in europe.",
+                 "the first computer bug was a real moth stuck in a relay in 1947.",
+                 "a snail can sleep for three years.",
+                 "light from the sun takes about 8 minutes to reach us.",
+                 "a teaspoon of neutron star would weigh billions of tons.",
+                 "koalas have fingerprints almost identical to humans.",
+                 "your bones are about five times stronger than steel by weight.",
+                 "the nspire runs lua, a language named after the portuguese word for moon.",], #CHANGE
                 
             
 }}
@@ -173,65 +233,6 @@ words = {
 
 
 """
-R({"bored","nothing to do","entertain me","im bored","so bored"}, {
- "bored? let's play! ask me for a joke, riddle, or fact.",
- "we could play rock paper scissors. type rock, paper, or scissors!",
- "want a story? say tell me a story.",
- "try asking me to flip a coin or roll a dice.",
- "i can count to a number for you. try count to 10.",
- "ask me a riddle! i have a few.",
- "boredom is just creativity warming up. want to draw something?",
- "let's chat! tell me the weirdest thing you ate this week.",
-})
-R({"joke","funny","make me laugh","tell me a joke","laugh","humor","lol","haha","lmao","hehe"}, {
- "why did the calculator go to therapy? it had too many issues to process.",
- "what do you call a pixel with a hat? a pix-elite.",
- "i told my calculator a joke. it said it didn't get the point.",
- "why was six afraid of seven? because seven eight nine!",
- "what's a computer's favorite snack? microchips!",
- "why do programmers prefer dark mode? light attracts bugs.",
- "i would tell you a udp joke, but you might not get it.",
- "how do you comfort a js bug? you console it.",
- "why did the lua script go to school? to learn its tables.",
- "what do you call 8 hobbits? a hobbyte.",
- "parallel lines have so much in common. it's a shame they'll never meet.",
- "why was the math book sad? it had too many problems.",
- "what did zero say to eight? nice belt!",
- "i'm reading a book about anti-gravity. it's impossible to put down.",
- "why did the student eat his homework? the teacher said it was a piece of cake.",
- "what do you call a sleeping dinosaur? a dino-snore.",
- "i'd tell a construction joke, but i'm still working on it.",
- "what's a ghost's favorite fruit? boo-berries.",
- "why can't you trust stairs? they're always up to something.",
- "haha! okay okay, one more later, i'm saving my best material.",
-})
-R({"fact","facts","tell me something","teach me","did you know","trivia","random fact","something interesting","fun fact"}, {
- "fun fact: honey never spoils. archaeologists found edible honey in ancient tombs.",
- "octopuses have three hearts and blue blood!",
- "a day on venus is longer than its year.",
- "bananas are berries, but strawberries are not.",
- "the eiffel tower grows a few cm taller in summer because of heat.",
- "wombat poop is cube shaped. true story!",
- "there are more stars in the universe than grains of sand on earth.",
- "your calculator's screen has 320 by 240 pixels. i live in most of them!",
- "sharks are older than trees. they've been around 400+ million years.",
- "a group of flamingos is called a flamboyance.",
- "the shortest war in history lasted about 40 minutes.",
- "sound can't travel in space because there's no air to carry it.",
- "water can boil and freeze at the same time at the triple point.",
- "cats have a special reflective layer in their eyes that glows in the dark.",
- "lightning is about five times hotter than the surface of the sun.",
- "the human brain uses about 20 percent of your body's energy.",
- "there's a species of jellyfish that can revert to a baby stage.",
- "the number zero took centuries to be accepted in europe.",
- "the first computer bug was a real moth stuck in a relay in 1947.",
- "a snail can sleep for three years.",
- "light from the sun takes about 8 minutes to reach us.",
- "a teaspoon of neutron star would weigh billions of tons.",
- "koalas have fingerprints almost identical to humans.",
- "your bones are about five times stronger than steel by weight.",
- "the nspire runs lua, a language named after the portuguese word for moon.",
-})
 R({"story","tell me a story","bedtime story","once upon a time","tale"}, {
  "once upon a time, a tiny green pixel wanted to be a whole face. so it found 78 friends, and together they learned to blink. the end :3",
  "there was a calculator that dreamed of adventure. every night it solved equations under the stars, and every morning a kind student smiled at it. the end.",
@@ -620,7 +621,7 @@ def pack(items, path):
         f.write(f"}};\nextern const size_t {path[:-4]}_pointer_len = sizeof({path[:-4]}_pointer);\n\n")
 
     with open("src/appvar_lengths.cpp", "a") as f:
-        f.write(f"//index start of new topic in {path[:-4]}\nextern const uint8_t {path[:-4]}_count[] = {{\n")
+        f.write(f"//index amount of topics in {path[:-4]}\nextern const uint8_t {path[:-4]}_count[] = {{\n")
         for i in stringsamountcounts:
             f.write(f"\t{i},\n")
         f.write(f"}};\nextern const size_t {path[:-4]}_count_len = sizeof({path[:-4]}_count);\n\n")
@@ -632,9 +633,11 @@ def pack(items, path):
 #redefine cpp
 try:
     os.remove("src/appvar_lengths.cpp")
-    os.remove("src/appvar_lengths.h")
 except FileNotFoundError:
     print("appvar_lengths.cpp no exist")
+try:
+    os.remove("src/appvar_lengths.h")
+except FileNotFoundError:
     print("appvar_lengths.h no exist")
 
 with open("src/appvar_lengths.cpp", "a") as f:
@@ -682,7 +685,9 @@ prev_key = 0
 amount_count = 0
 prev_count = 0
 pack(capitlize(words["input"]),"FDINPUT.bin")
+print("--------------------")
 prev_key = 0
 amount_count = 0
 prev_count = 0#-len(words["output"][list(words["output"])[0]])
 pack(words["output"],"FDOUTPUT.bin")
+print("--------------------")
