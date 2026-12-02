@@ -4,6 +4,7 @@ Used to create appvars and such
 
 import struct
 import os
+import re
 
 words = {
         "input":{ 
@@ -573,6 +574,11 @@ def capitlize(items):
         temp[key] = [s.upper() for s in value]
     return temp
 
+
+def lowercase_arr(items):
+    return [s.lower() for s in items]
+
+
 def pack(items, path):
     global prev_count
     global amount_count
@@ -580,8 +586,10 @@ def pack(items, path):
     stringsarr=[]
     stringscounts=[]
     stringsamountcounts=[]
+        
     for key,value in items.items():
         stringsarr.extend(value)
+                
         if prev_key != 0:
             print("prev_key"+prev_key)
             prev_count+=len(items[prev_key])
@@ -597,6 +605,22 @@ def pack(items, path):
         print(len(value))
     print("Total string in " + path + ": " + str(len(stringsarr))) #["","","",""]
     
+
+    # dictionary
+    global stringsDICT0data
+    stringsDICT0arr=[]
+    stringsDICT0arrpunc=[] # punctuation
+    for s in stringsarr:
+        splicedspaces=[]
+        splicedspaces=lowercase_arr(re.split(r"[,. ]", s))
+        for s2 in splicedspaces:
+                if s2 in stringsDICT0arr:
+                        pass
+                else:
+                        stringsDICT0arr.append(s2)
+    print("dictionary #######")
+    print(stringsDICT0arr)
+    print("###################")
     data=[]
     pos=2 + 2 * len(stringsarr)
     offsets=[]
@@ -680,6 +704,8 @@ extern const size_t FDOUTPUT_pointer_len;
 extern const size_t FDINPUT_count_len;
 extern const size_t FDOUTPUT_count_len;
 """)
+
+stringsDICT0data=[]
 
 prev_key = 0
 amount_count = 0
