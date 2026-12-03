@@ -641,7 +641,7 @@ def pack(items, path):
     pos=2 + 2 * len(localstringsDICT0arr)
     offsets=[]
     
-    for i in range(localstringsDICT0arr):
+    for i in range(len(localstringsDICT0arr)):
         data.append(struct.pack("<H", localstringsDICT0arr[i])) # number b"\0") ##do items in char
         data.append(localstringsDICT0arrpunc[i].encode("ascii") + b"\0")
     for d in data:
