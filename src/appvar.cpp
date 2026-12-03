@@ -26,7 +26,7 @@ static table_t input_table, output_table;
 static bool table_load(const char *name, table_t *table);
 static const char *table_get(const table_t *t, uint16_t i);
 const char *get_reply(const char *input);
-char *to_lowercase(char *str);
+tinystl::string to_lowercase(const char *str);
 
 /*
 CALL THIS EVERYTIME BEFORE
@@ -103,7 +103,7 @@ const char *get_reply(const char *input)
     tinystl::string buffer = to_lowercase(input);
     for (uint16_t i = 0; i < input_table.count; i++)
     {
-        if (strcmp(input, table_get(&input_table, i)) == 0)
+        if (strcmp(buffer.c_str(), table_get(&input_table, i)) == 0)
         {
             /*add ability to difficiate i for response back*/
             dbg_printf("\nindex1: %u\n", i);
