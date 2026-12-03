@@ -625,7 +625,7 @@ def pack(items, path):
                         pass
                 else:
                         stringsDICT0arr.append(s2)
-                         stringsDICT0data.append(test)
+                        stringsDICT0data.append(test)
                         test+=len(s2)+1
                         global longest_word
                         if (len(s2) > len(longest_word)):
