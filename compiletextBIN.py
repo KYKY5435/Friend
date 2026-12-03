@@ -638,7 +638,7 @@ def pack(items, path):
                         if (len(s2) > len(longest_word)):
                             longest_word=s2
                 thingnospace = (stringsDICT0data[stringsDICT0arr.index(s2)]) if s2 in stringsDICT0arr else "" #must be "" after
-                if (s and or s[-1] in punc):
+                if (s and s[-1] in punc):
                         localstringsDICT0arrpunc.append(s[-1])
                 else:
                         localstringsDICT0arrpunc.append("")
