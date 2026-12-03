@@ -746,7 +746,7 @@ print("@@@@@@@@@@@@@@@@@@@")
 
 with open("src/appvar_lengths.cpp", "a") as f:
     f.write(f"""
-extern const size_t longest_word = {len(longest_word)}
+extern const size_t longest_word = {len(longest_word)};
 """)
 with open("src/appvar_lengths.h", "a") as f:
     f.write(f"""
