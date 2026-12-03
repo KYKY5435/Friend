@@ -630,10 +630,7 @@ def pack(items, path):
                         global longest_word
                         if (len(s2) > len(longest_word)):
                             longest_word=s2
-                localstringsDICT0arr.append(
-                        stringsDICT0data[
-                                stringsDICT0arr.index(s2) if s2 in stringsDICT0arr
-                        ])
+                localstringsDICT0arr.append(stringsDICT0data[stringsDICT0arr.index(s2) if s2 in stringsDICT0arr])
     data=[]
     pos=2 + 2 * len(stringsarr)
     offsets=[]
