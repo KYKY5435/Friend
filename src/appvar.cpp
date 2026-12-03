@@ -10,6 +10,8 @@
 
 #include "appvar_lengths.h"
 
+#include "TINYSTL/string.h"
+
 // used for counting strings
 typedef struct
 {
@@ -23,8 +25,8 @@ static table_t input_table, output_table;
 
 static bool table_load(const char *name, table_t *table);
 static const char *table_get(const table_t *t, uint16_t i);
-const char *get_reply(char *input);
-void to_lowercase(char *str);
+const char *get_reply(const char *input);
+char *to_lowercase(char *str);
 
 /*
 CALL THIS EVERYTIME BEFORE
@@ -96,9 +98,9 @@ static uint8_t get_out_index(uint8_t string_found_index)
 /*
 Replay
 */
-const char *get_reply(char *input)
+const char *get_reply(const char *input)
 {
-    to_lowercase(input);
+    tinystl::string buffer = to_lowercase(input);
     for (uint16_t i = 0; i < input_table.count; i++)
     {
         if (strcmp(input, table_get(&input_table, i)) == 0)
@@ -112,8 +114,15 @@ const char *get_reply(char *input)
     return NULL;
 }
 
-void to_lowercase(char *str) {
-    for (; *str; str++) {
-        *str = (char)tolower((unsigned char)*str);
+tinystl::string to_lowercase(const char *str) {
+    tinystl::string result;
+    if (str == nullptr) return result;
+
+    size_t len = strlen(str);
+    result.reserve(len);
+    for (; *str; ++str) {
+        char c = (char)tolower((unsigned char)*str);
+        result.append(&c, &c+1);
     }
+    return result;
 }
