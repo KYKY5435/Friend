@@ -23,7 +23,7 @@ static table_t input_table, output_table;
 
 static bool table_load(const char *name, table_t *table);
 static const char *table_get(const table_t *t, uint16_t i);
-const char *get_reply(const char *input);
+const char *get_reply(char *input);
 void to_lowercase(char *str);
 
 /*
