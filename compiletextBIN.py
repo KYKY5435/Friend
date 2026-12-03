@@ -613,12 +613,19 @@ def pack(items, path):
     global test
     for s in stringsarr:
         splicedspaces=[]
+        unspliced=[]
+        
         splicedspaces=lowercase_arr(re.split(r"[,.!? ]", s))
+        unspliced=lowercase_arr(s)
+        
         temps = ""
+        punc = [',','.','!','?']
+        
         for c in s:
-            if c in [',','.','!','?']:
-                localstringsDICT0arr.append(c)
-        localstringsDICT0arrpunc.append(temps)
+            if c in punc:
+                temp+=punc.index(c)
+            else:
+                temp+="\0"
 
         for s2 in splicedspaces:
                 if s2 in stringsDICT0arr or s2 == "":
@@ -630,18 +637,25 @@ def pack(items, path):
                         global longest_word
                         if (len(s2) > len(longest_word)):
                             longest_word=s2
-                localstringsDICT0arr.append(stringsDICT0data[stringsDICT0arr.index(s2) if s2 in stringsDICT0arr else 0]) #index 0 is hi
+                thingnospace = (stringsDICT0data[stringsDICT0arr.index(s2)]) if s2 in stringsDICT0arr else "" #must be "" after
+                if (s and or s[-1] in punc):
+                        localstringsDICT0arrpunc.append(s[-1])
+                else:
+                        localstringsDICT0arrpunc.append("")
+                        
+                localstringsDICT0arr.append(thingnospace) #index 0 is hi
     data=[]
-    pos=2 + 2 * len(stringsarr)
+    pos=2 + 2 * len(localstringsDICT0arr)
     offsets=[]
     
-    for s in stringsarr:
-        data.append(s.encode("ascii") + b"\0") ##do items in char
+    for i in range(localstringsDICT0arr):
+        data.append(struct.pack("<H", localstringsDICT0arr[i])) # number b"\0") ##do items in char
+        data.append(localstringsDICT0arrpunc[i].encode("ascii") + b"\0")
     for d in data:
         offsets.append(pos)
         pos += len(d)
     with open(path, "wb") as f:
-        f.write(struct.pack("<H", len(stringsarr)))
+        f.write(struct.pack("<H", len(localstringsDICT0arr)))
         for o in offsets:
             f.write(struct.pack("<H", o))
         f.write(b"".join(data))
