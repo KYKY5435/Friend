@@ -8,6 +8,23 @@ enum class Sentences: uint8_t
     hello = 0,
     good_morning,
 	good_night,
+	how_are_you,
+	what_is_your_name,
+	what_are_you,
+	who_made_you,
+	how_old_are_you,
+	where_do_you_live,
+	thanks,
+	sorry,
+	i_love_you,
+	you_are_cute,
+	you_are_stupid,
+	sad,
+	happy,
+	angry,
+	bored,
+	joke,
+	fun_fact,
 
 };
 

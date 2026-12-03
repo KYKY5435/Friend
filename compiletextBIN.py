@@ -576,8 +576,7 @@ def capitlize(items):
 
 
 def lowercase_arr(items):
-    return [s.lower() for s in items]
-
+    return ['i' if s in ['I', 'i'] else s.lower() for s in items]
 
 def pack(items, path):
     global prev_count
@@ -608,19 +607,29 @@ def pack(items, path):
 
     # dictionary
     global stringsDICT0data
-    stringsDICT0arr=[]
-    stringsDICT0arrpunc=[] # punctuation
+    global stringsDICT0arr
+    localstringsDICT0arrpunc=[] # punctuation
+    global test
     for s in stringsarr:
         splicedspaces=[]
-        splicedspaces=lowercase_arr(re.split(r"[,. ]", s))
+        splicedspaces=lowercase_arr(re.split(r"[,.!? ]", s))
+        temps = ""
+        for c in s:
+            if c in [',','.','!','?',' ']:
+                temps += c
+            else:
+                temps += '\0'
+        localstringsDICT0arrpunc.append(temps)
+
         for s2 in splicedspaces:
-                if s2 in stringsDICT0arr:
+                if s2 in stringsDICT0arr or s2 == "":
                         pass
                 else:
                         stringsDICT0arr.append(s2)
-    print("dictionary #######")
-    print(stringsDICT0arr)
-    print("###################")
+                        test+=len(s2)+1
+                        global longest_word
+                        if (len(s2) > len(longest_word)):
+                            longest_word=s2
     data=[]
     pos=2 + 2 * len(stringsarr)
     offsets=[]
@@ -705,7 +714,11 @@ extern const size_t FDINPUT_count_len;
 extern const size_t FDOUTPUT_count_len;
 """)
 
+stringsDICT0arr=[]
 stringsDICT0data=[]
+test = 0
+
+longest_word = ""
 
 prev_key = 0
 amount_count = 0
@@ -717,3 +730,24 @@ amount_count = 0
 prev_count = 0#-len(words["output"][list(words["output"])[0]])
 pack(words["output"],"FDOUTPUT.bin")
 print("--------------------")
+
+print("dictionary #######")
+print(stringsDICT0arr)
+print(len(stringsDICT0arr))
+print(f"length of all dictionary strings combined: {test}")
+#print(localstringsDICT0arrpunc)
+print("###################")
+print("@@@@@@@@@@@@@@@@@@@")
+print("LONGEST WORD:")
+print(longest_word)
+print(len(longest_word))
+print("@@@@@@@@@@@@@@@@@@@")
+
+
+data=[]
+    
+for s in stringsDICT0arr:
+    data.append(s.encode("ascii") + b"\0") ##do items in char
+
+with open("FDDICT.bin", "wb") as f:
+    f.write(b"".join(data))
