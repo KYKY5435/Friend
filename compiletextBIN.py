@@ -618,15 +618,8 @@ def pack(items, path):
         splicedspaces=lowercase_arr(re.split(r"[,.!? ]", s))
         unspliced=lowercase_arr(s)
         
-        temps = ""
         punc = [',','.','!','?']
         
-        for c in s:
-            if c in punc:
-                temp+=punc.index(c)
-            else:
-                temp+="\0"
-
         for s2 in splicedspaces:
                 if s2 in stringsDICT0arr or s2 == "":
                         pass
