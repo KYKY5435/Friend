@@ -608,6 +608,7 @@ def pack(items, path):
     # dictionary
     global stringsDICT0data
     global stringsDICT0arr
+    localstringsDICT0arr=[]
     localstringsDICT0arrpunc=[] # punctuation
     global test
     for s in stringsarr:
@@ -615,10 +616,8 @@ def pack(items, path):
         splicedspaces=lowercase_arr(re.split(r"[,.!? ]", s))
         temps = ""
         for c in s:
-            if c in [',','.','!','?',' ']:
-                temps += c
-            else:
-                temps += '\0'
+            if c in [',','.','!','?']:
+                localstringsDICT0arr.append(c)
         localstringsDICT0arrpunc.append(temps)
 
         for s2 in splicedspaces:
@@ -626,10 +625,15 @@ def pack(items, path):
                         pass
                 else:
                         stringsDICT0arr.append(s2)
+                         stringsDICT0data.append(test)
                         test+=len(s2)+1
                         global longest_word
                         if (len(s2) > len(longest_word)):
                             longest_word=s2
+                localstringsDICT0arr.append(
+                        stringsDICT0data[
+                                stringsDICT0arr.index(s2) if s2 in stringsDICT0arr
+                        ])
     data=[]
     pos=2 + 2 * len(stringsarr)
     offsets=[]
@@ -714,8 +718,8 @@ extern const size_t FDINPUT_count_len;
 extern const size_t FDOUTPUT_count_len;
 """)
 
-stringsDICT0arr=[]
 stringsDICT0data=[]
+stringsDICT0arr=[]
 test = 0
 
 longest_word = ""
@@ -743,6 +747,14 @@ print(longest_word)
 print(len(longest_word))
 print("@@@@@@@@@@@@@@@@@@@")
 
+with open("src/appvar_lengths.cpp", "a") as f:
+    f.write(f"""
+extern const size_t longest_word = {len(longest_word)}
+""")
+with open("src/appvar_lengths.h", "a") as f:
+    f.write(f"""
+extern const size_t longest_word;
+""")
 
 data=[]
     
