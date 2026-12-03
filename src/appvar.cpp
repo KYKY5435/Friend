@@ -6,6 +6,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <fileioc.h>
+#include <ctype.h>
 
 #include "appvar_lengths.h"
 
@@ -94,8 +95,9 @@ static uint8_t get_out_index(uint8_t string_found_index)
 /*
 Replay
 */
-const char *get_reply(const char *input)
+const char *get_reply(char *input)
 {
+    to_lowercase(input);
     for (uint16_t i = 0; i < input_table.count; i++)
     {
         if (strcmp(input, table_get(&input_table, i)) == 0)
@@ -107,4 +109,10 @@ const char *get_reply(const char *input)
         }
     }
     return NULL;
+}
+
+void to_lowercase(char *str) {
+    for (; *str; str++) {
+        *str = (char)tolower((unsigned char)*str);
+    }
 }

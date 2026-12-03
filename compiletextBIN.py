@@ -723,7 +723,7 @@ longest_word = ""
 prev_key = 0
 amount_count = 0
 prev_count = 0
-pack(capitlize(words["input"]),"FDINPUT.bin")
+pack(words["input"],"FDINPUT.bin")
 print("--------------------")
 prev_key = 0
 amount_count = 0
