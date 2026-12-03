@@ -46,6 +46,9 @@ jobs:
           path: |
             ${{ github.workspace }}/bin/Friend.8xp
             ${{ github.workspace }}/bin/FDINPUT.8xv
-            ${{ github.workspace }}/bin/FDOUTPUT.8xv 
+            ${{ github.workspace }}/bin/FDOUTPUT.8xv
+            ${{ github.workspace }}/FDINPUT.bin
+            ${{ github.workspace }}/FDOUTPUT.bin
+            ${{ github.workspace }}/FDDICT.bin
             ${{ github.workspace }}/LICENSE
           # these files SHOULD *Technical*ly exist XD
