@@ -708,7 +708,7 @@ def pack(items, path):
         f.write(f"//index amount of topics in {path[:-4]}\nextern const uint8_t {path[:-4]}_count[] = {{\n")
         for i in stringsamountcounts:
             f.write(f"\t{i},\n")
-        f.write(f"}};\nextern const size_t {path[:-4]}_count_len = sizeof({path[:-4]}_count);\n\n")
+        f.write(f"}};\nextern const size_t {path[:-4]}_count_len = sizeof({path[:-4]}_count);\n\n /*\n")
         
 
     ## at the end it will be the {positions of strings, strings}
@@ -848,7 +848,8 @@ for i in [',','.','!','?','(',')']:
     
 
 with open("src/appvar_lengths.cpp", "a") as f:
-    f.write(f"""
+    f.write(f"""*/
+
 extern const size_t longest_word = {len(longest_word)};
 """)
 with open("src/appvar_lengths.h", "a") as f:
