@@ -6,10 +6,12 @@ import struct
 import os
 import re
 
+from time import *
+
 words = {
         "input":{ 
-            "hello": ["HI", "HELLO", "hey", "hiya", "yo", "sup", "hola", "howdy", "heya", "greetings", "hewwo", "henlo"],
-            "good_morning": ["good morning","morning","gm"],
+            "hello": ["hi", "hello", "hey", "hiya", "howdy", "greetings", "hola", "hewwo", "heya", "henlo", "yo", "ello", "sup"], #modified order + added "ello"
+            "good_morning": ["gm","good morning","morning"],
             "good_night":["good night","night","goodnight","gn","sleepy","tired","sleep","bed","nap"],
             "how_are_you": ["how are you","how r u","how are u","hows it going","how is it going","how you doing","whats up","wassup","how do you feel","you okay","are you ok","are you okay"],
             "what_is_your_name": ["what is your name","whats your name","your name","who are you","what are you called","what should i call you","name"],
@@ -590,9 +592,9 @@ def pack(items, path):
         stringsarr.extend(value)
                 
         if prev_key != 0:
-            print("prev_key"+prev_key)
+            #print("prev_key"+prev_key)
             prev_count+=len(items[prev_key])
-            print("amount_count: " + str(prev_count))
+            #print("amount_count: " + str(prev_count))
         else:
             prev_count+=0
         
@@ -600,8 +602,8 @@ def pack(items, path):
         amount_count=len(items[key])
         prev_key=key
         stringsamountcounts.append(amount_count)
-        print(key)
-        print(len(value))
+        #print(key)
+        #print(len(value))
     print("Total string in " + path + ": " + str(len(stringsarr))) #["","","",""]
     
 
@@ -611,39 +613,80 @@ def pack(items, path):
     localstringsDICT0arr=[]
     localstringsDICT0arrpunc=[] # punctuation
     global test
+
     for s in stringsarr:
         splicedspaces=[]
         unspliced=[]
         
-        splicedspaces=lowercase_arr(re.split(r"[,.!? ]", s))
-        unspliced=lowercase_arr(s)
+        splicedspaces=lowercase_arr(re.split(r"[,.!?() ]", s))
+        unspliced=lowercase_arr(re.split(r"[ ]",s))
+        bunspliced = [t for t in re.split(r" ", s) if t]
         
-        punc = [',','.','!','?']
+        temp=[]
+        for s2 in unspliced:
+            temp.append("".join(ch if ch in ",.!?()" else "F" for ch in s2))
+        localstringsDICT0arrpunc.append(temp)
+
+        temp=[]
+
+        
+        punc = [',','.','!','?','(',')']
         
         for s2 in splicedspaces:
-                if s2 in stringsDICT0arr or s2 == "":
-                        pass
+                if s2 == "":
+                    continue
+                if s2 in stringsDICT0arr:
+                    pass
                 else:
-                        stringsDICT0arr.append(s2)
-                        stringsDICT0data.append(test)
-                        test+=len(s2)+1
-                        global longest_word
-                        if (len(s2) > len(longest_word)):
-                            longest_word=s2
-                thingnospace = stringsDICT0data[stringsDICT0arr.index(s2)] if s2 in stringsDICT0arr else 0 #must be 0 after
-                if (s and s[-1] in punc):
-                        localstringsDICT0arrpunc.append(s[-1])
-                else:
-                        localstringsDICT0arrpunc.append("")
-                        
-                localstringsDICT0arr.append(thingnospace) #index 0 is hi
+                    stringsDICT0arr.append(s2)
+                    stringsDICT0data.append(test)
+                    test+=len(s2)+1
+                    global longest_word
+                    if (len(s2) > len(longest_word)):
+                        longest_word=s2
+                thingnospace = stringsDICT0data[stringsDICT0arr.index(s2)] if s2!="" and s2 in stringsDICT0arr else -1 #must be 0 after        
+                temp.append(thingnospace) #index 0 is hi
+        localstringsDICT0arr.append(temp)
+        #print(localstringsDICT0arr)
+        #sleep(1)
+
+        
+
+        #find tokens in unspliced that contain split characters inside them
+        for tok in bunspliced:
+            inner = re.split(r"[,.!?()]", tok)
+            if len([p for p in inner if p]) > 1:
+                print("Duplicated Tokens ??????")
+                print(repr(tok))
+                #print(unspliced)
+                #print(splicedspaces)
+                print("????????????????????????")
+    #print(len(localstringsDICT0arr))
+    #print(len(localstringsDICT0arrpunc))
+
     data=[]
     pos=2 + 2 * len(localstringsDICT0arr)
     offsets=[]
-    
+
+    temp = b""
     for i in range(len(localstringsDICT0arr)):
-        data.append(struct.pack("<H", localstringsDICT0arr[i])) # number b"\0") ##do items in char
-        data.append(localstringsDICT0arrpunc[i].encode("ascii") + b"\0")
+        temp = b""
+        for c in range(len(localstringsDICT0arr[i])):
+            thingy = re.split(r"[F]",localstringsDICT0arrpunc[i][c])
+            try:
+                pass#localstringsDICT0arrpunc[i][0]
+            except IndexError:
+                print(localstringsDICT0arr[i])
+                print(stringsDICT0arr[stringsDICT0data.index(localstringsDICT0arr[i])])
+                print(localstringsDICT0arrpunc[i])
+                print(thingy)
+                time.sleep(12) 
+            if thingy and thingy[0] != "":
+                temp+=(thingy[0].encode("ascii"))+b"\1"
+            temp+=(struct.pack("<H", localstringsDICT0arr[i][c]))
+            if thingy and thingy[-1] != "":
+                temp+=(b""+thingy[-1].encode("ascii"))+b"\1"
+        data.append(temp+b"\0")
     for d in data:
         offsets.append(pos)
         pos += len(d)
@@ -724,20 +767,36 @@ extern const size_t FDOUTPUT_count_len;
 
 stringsDICT0data=[]
 stringsDICT0arr=[]
-test = 0
+offset=257
+test = offset #reserve \0
 
 longest_word = ""
 
+# FILE INPUT FUNCTIONS
 prev_key = 0
 amount_count = 0
 prev_count = 0
-pack(words["input"],"FDINPUT.bin")
-print("--------------------")
-prev_key = 0
-amount_count = 0
-prev_count = 0#-len(words["output"][list(words["output"])[0]])
-pack(words["output"],"FDOUTPUT.bin")
-print("--------------------")
+def file():
+    global prev_key
+    global amount_count
+    global prev_count
+    global words
+    global stringsDICT0data
+    global stringsDICT0arr
+    global offset
+    global test
+    global longest_word
+    prev_key = 0
+    amount_count = 0
+    prev_count = 0
+    pack(words["input"],"FDINPUT.bin")
+    print("--------------------")
+    prev_key = 0
+    amount_count = 0
+    prev_count = 0#-len(words["output"][list(words["output"])[0]])
+    pack(words["output"],"FDOUTPUT.bin")
+    print("--------------------")
+file()
 
 print("dictionary #######")
 print(stringsDICT0arr)
@@ -751,6 +810,41 @@ print(longest_word)
 print(len(longest_word))
 print("@@@@@@@@@@@@@@@@@@@")
 
+for idx, val in enumerate(stringsDICT0data):
+    if val % 256 == 0:
+        print("WARNING: THIS HAS \\0 IN IT !!!!!!!!!!!! (updated)")
+        print(f"AT THIS: {stringsDICT0arr[idx]}")
+        print(f"WITH VALUE: {val}")
+        print(f"AT INDEX: {stringsDICT0data[idx]}")
+                
+        for j in range(idx, len(stringsDICT0data)):
+            stringsDICT0data[j] += 1
+            
+        print(f"REPACKING!!!")
+        
+        file()
+        print(len(stringsDICT0arr))
+        stringsDICT0arr[idx-1] += "\0"
+
+        print("UPDATED VALUE: ")
+        print(f"AT THIS: {stringsDICT0arr[idx]}")
+        print(f"WITH VALUE: {val}")
+        print(f"AT INDEX: {stringsDICT0data[idx]}")
+
+        
+
+for i in [',','.','!','?','(',')']:
+    d = (ord(i) + offset)
+    try:
+        e = stringsDICT0data.index(d)
+        print(f"WARNING: CHARACTER {i} IS AN INDEX!!!!!!!!!!!!")
+        print(f"SEE THIS: {stringsDICT0arr[e]}")
+        print(f"AT INDEX: {d}")
+    except ValueError:
+        pass
+
+    
+
 with open("src/appvar_lengths.cpp", "a") as f:
     f.write(f"""
 extern const size_t longest_word = {len(longest_word)};
@@ -761,9 +855,8 @@ extern const size_t longest_word;
 """)
 
 data=[]
-    
 for s in stringsDICT0arr:
     data.append(s.encode("ascii") + b"\0") ##do items in char
 
 with open("FDDICT.bin", "wb") as f:
-    f.write(b"".join(data))
+    f.write(b"\0"+b"".join(data))

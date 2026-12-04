@@ -43,3 +43,5 @@ extern const size_t FDOUTPUT_pointer_len;
 
 extern const size_t FDINPUT_count_len;
 extern const size_t FDOUTPUT_count_len;
+
+extern const size_t longest_word;
