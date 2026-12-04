@@ -19,12 +19,13 @@ typedef struct
     uint16_t count; // sadly uint16_t but its not a game so who cares
 } table_t;
 
-static table_t input_table, output_table;
+static table_t input_table, output_table, dict_table/*note no count*/;
 
 // define functions
 
 static bool table_load(const char *name, table_t *table);
 static const char *table_get(const table_t *t, uint16_t i);
+static const char *table_get_dict(uint16_t i);
 const char *get_reply(const char *input);
 tinystl::string to_lowercase(const char *str);
 
@@ -42,17 +43,21 @@ bool appvar_check()
 {
     uint8_t input = ti_Open("FDINPUT", "r");
     uint8_t output = ti_Open("FDOUTPUT", "r");
-    if (input == 0 || output == 0)
+    uint8_t dict = ti_Open("FDDICT", "r");
+    if (input == 0 || output == 0 || dict == 0)
     {
         ti_Close(input);
         ti_Close(output);
+        ti_Close(dict);
         return true;
     }
     // init
     table_load("FDINPUT", &input_table);
     table_load("FDOUTPUT", &output_table);
+    table_load("FDDICT", &dict_table);
     ti_Close(input);
     ti_Close(output);
+    ti_Close(dict);
     return false;
 }
 
@@ -65,7 +70,8 @@ static bool table_load(const char *name, table_t *table)
     if (!file)
         return false;
     table->base = (const uint8_t *)ti_GetDataPtr(file);
-    table->count = *(const uint16_t *)table->base;
+    if (table->base[0] != '\0')
+        table->count = *(const uint16_t *)table->base;
 
     ti_Close(file);
     return true;
@@ -77,8 +83,13 @@ Get string from table
 static const char *table_get(const table_t *t, uint16_t i)
 {
     const uint16_t *offsets = (const uint16_t *)(t->base + 2); // gets offset value
-    return (const char *)(t->base + offsets[i]);               // returns string at offset
+    return table_get_dict((const uint16_t)(t->base + offsets[i]));               // returns string at offset
 }
+
+static const char *table_get_dict(uint16_t i) {
+    return (const char *)(dict_table.base+i-256);               // returns string at offset
+}
+
 
 static uint8_t get_out_index(uint8_t string_found_index)
 {

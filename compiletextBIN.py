@@ -810,6 +810,7 @@ print(longest_word)
 print(len(longest_word))
 print("@@@@@@@@@@@@@@@@@@@")
 
+asdads=[]
 for idx, val in enumerate(stringsDICT0data):
     if val % 256 == 0:
         print("WARNING: THIS HAS \\0 IN IT !!!!!!!!!!!! (updated)")
@@ -824,13 +825,14 @@ for idx, val in enumerate(stringsDICT0data):
         
         file()
         print(len(stringsDICT0arr))
-        stringsDICT0arr[idx-1] += "\0"
+        asdads.append(idx)
 
         print("UPDATED VALUE: ")
         print(f"AT THIS: {stringsDICT0arr[idx]}")
         print(f"WITH VALUE: {val}")
         print(f"AT INDEX: {stringsDICT0data[idx]}")
-
+for idx in asdads:
+    stringsDICT0arr[idx-1] += "\0"
         
 
 for i in [',','.','!','?','(',')']:
