@@ -10,7 +10,21 @@
 
 #include "appvar_lengths.h"
 
+#include "basis/array.cpp"
+
 #include "TINYSTL/string.h"
+
+const uint16_t closing_punct[] = {
+    '!',
+    '?',
+    ')',
+    ',',
+    '.',
+};
+
+const uint16_t opening_punct[] = {
+    '(',
+};
 
 // used for counting strings
 typedef struct
@@ -27,7 +41,7 @@ static table_t input_table, output_table, dict_table /*note no count*/;
 static bool table_load(const char *name, table_t *table);
 static tinystl::string table_get(const table_t *t, uint16_t i);
 static const char *table_get_dict(uint16_t i);
-const char *get_reply(const char *input);
+const tinystl::string get_reply(const char *input);
 tinystl::string to_lowercase(const char *str);
 
 /*
@@ -71,7 +85,7 @@ static bool table_load(const char *name, table_t *table)
     if (!file)
         return false;
     table->base = (const uint8_t *)ti_GetDataPtr(file);
-    if (strcmp(name,"FDDICT")!=0)
+    if (strcmp(name, "FDDICT") != 0)
         table->count = *(const uint16_t *)table->base;
     table->size = ti_GetSize(file);
 
@@ -92,31 +106,53 @@ static tinystl::string table_get(const table_t *t, uint16_t i)
     const uint16_t *offsets = (const uint16_t *)(t->base + 2); // gets offset value
     const uint16_t *startoffset = (const uint16_t *)(t->base + offsets[i]);
     const uint16_t *endoffset = (const uint16_t *)((i + 1 < count) ? t->base + offsets[i + 1]
-                                               : t->base + t->size);
+                                                                   : t->base + t->size);
 
     size_t len = static_cast<size_t>(endoffset - startoffset);
-    buffer.reserve(len*4);
+    buffer.reserve(len * 4);
+
+    bool no_space = true; // since true: no space at start
 
     for (const uint16_t *p = startoffset; p < endoffset; p++)
     {
         uint16_t token;
         memcpy(&token, p, sizeof(token)); // sentence data = uint16_t tokens
-        dbg_printf("token: %u\n",token);
+        dbg_printf("token: %u\n", token);
 
-        if (buffer.size() != 0)
+        if (contains(closing_punct, (sizeof(closing_punct) / sizeof(closing_punct[0])), token))
+        {
+            char c = static_cast<char>(token);
+            buffer.append(&c, &c + 1); // no leading space
+            no_space = false;
+            continue;
+        }
+
+        if (contains(opening_punct, (sizeof(opening_punct) / sizeof(opening_punct[0])), token))
+        {
+            if (!no_space)
+                buffer.append(" ", &" "[1]); // space before opening_punct
+            char c = static_cast<char>(token);
+            buffer.append(&c, &c + 1);
+            no_space = true; // no space after opening_punct
+            continue;
+        }
+
+        if (!no_space)
             buffer.append(" ", &" "[1]);
 
         const char *w = table_get_dict(token);
         buffer.append(w, w + strlen(w));
+
+        no_space = false;
     }
-    dbg_printf("table_get text: %s\n",buffer.c_str());
+    dbg_printf("table_get text: %s\n", buffer.c_str());
     return buffer; // returns string at offset
 }
 
 static const char *table_get_dict(uint16_t i)
 {
-    dbg_printf("table_get_dict index: %u\n",i);
-    dbg_printf("table_get_dict text: %s\n",(const char *)(dict_table.base + i));
+    dbg_printf("table_get_dict index: %u\n", i);
+    dbg_printf("table_get_dict text: %s\n", (const char *)(dict_table.base + i));
     return (const char *)(dict_table.base + i); // returns string at offset
 }
 
@@ -138,7 +174,7 @@ static uint8_t get_out_index(uint8_t string_found_index)
 /*
 Replay
 */
-const char *get_reply(const char *input)
+const tinystl::string get_reply(const char *input)
 {
     tinystl::string buffer = to_lowercase(input);
     for (uint16_t i = 0; i < input_table.count; i++)
@@ -148,7 +184,7 @@ const char *get_reply(const char *input)
             /*add ability to difficiate i for response back*/
             dbg_printf("\nindex1: %u\n", i);
             uint8_t j = get_out_index(i);
-            return table_get(&output_table, FDOUTPUT_pointer[j] + rand() /*cause random*/ % FDOUTPUT_count[j]).c_str();
+            return table_get(&output_table, FDOUTPUT_pointer[j] + rand() /*cause random*/ % FDOUTPUT_count[j]);
         }
     }
     return NULL;

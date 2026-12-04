@@ -100,7 +100,7 @@ void chat()
         {
             break;
         }
-        tinystl::string output(get_reply(input.c_str()));
+        tinystl::string output = (get_reply(input.c_str()));
         dbg_printf("input %s", input.c_str());
         dbg_printf("output %s", output.c_str());
         drawOutput(output);

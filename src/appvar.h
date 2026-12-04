@@ -3,4 +3,4 @@
 #include <stdint.h>
 
 bool appvar_check();
-const char *get_reply(const char *input);
+const tinystl::string get_reply(const char *input);

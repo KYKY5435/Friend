@@ -626,7 +626,7 @@ def pack(items, path):
         for s2 in unspliced:
             temp.append("".join(ch if ch in ",.!?()" else "F" for ch in s2))
         localstringsDICT0arrpunc.append(temp)
-
+        aunspliced = temp
         temp=[]
 
         
@@ -655,11 +655,16 @@ def pack(items, path):
         #find tokens in unspliced that contain split characters inside them
         for tok in bunspliced:
             inner = re.split(r"[,.!?()]", tok)
-            if len([p for p in inner if p]) > 1:
+            if len([p for p in inner if p]) > 1 or len(inner)>2:
                 print("Duplicated Tokens ??????")
                 print(repr(tok))
-                #print(unspliced)
-                #print(splicedspaces)
+                print(inner)
+                print(unspliced)
+                print(splicedspaces)
+                print(s)
+                print(temp)
+                print(aunspliced)
+                sleep(0.1)
                 print("????????????????????????")
     #print(len(localstringsDICT0arr))
     #print(len(localstringsDICT0arrpunc))
@@ -682,10 +687,14 @@ def pack(items, path):
                 print(thingy)
                 time.sleep(12) 
             if thingy and thingy[0] != "":
-                temp+=(thingy[0].encode("ascii"))+b"\0"
+                chars = list(thingy[0])
+                for a in chars:
+                    temp+=(a.encode("ascii"))+b"\0"
             temp+=(struct.pack("<H", localstringsDICT0arr[i][c]))
             if thingy and thingy[-1] != "":
-                temp+=(b""+thingy[-1].encode("ascii"))+b"\1"
+                chars = list(thingy[-1])
+                for a in chars:
+                    temp+=(a.encode("ascii"))+b"\0"
         data.append(temp)
     for d in data:
         offsets.append(pos)
