@@ -97,7 +97,7 @@ static tinystl::string table_get(const table_t *t, uint16_t i)
     size_t len = static_cast<size_t>(endoffset - startoffset);
     buffer.reserve(len*4);
 
-    for (const uint16_t *p = startoffset; p + 1 < endoffset; p += 2)
+    for (const uint16_t *p = startoffset; p < endoffset; p++)
     {
         uint16_t token;
         memcpy(&token, p, sizeof(token)); // sentence data = uint16_t tokens
