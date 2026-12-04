@@ -109,7 +109,6 @@ static tinystl::string table_get(const table_t *t, uint16_t i)
 
         const char *w = table_get_dict(token);
         buffer.append(w, w + strlen(w));
-        buffer.append(" ", " ");
     }
 
     return buffer; // returns string at offset
