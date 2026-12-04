@@ -71,7 +71,7 @@ static bool table_load(const char *name, table_t *table)
     if (!file)
         return false;
     table->base = (const uint8_t *)ti_GetDataPtr(file);
-    if (table->base[0] != '\0')
+    if (*(const uint8_t *)table->base != '\0')
         table->count = *(const uint16_t *)table->base;
     table->size = ti_GetSize(file);
 
@@ -85,24 +85,22 @@ Get string from table
 static tinystl::string table_get(const table_t *t, uint16_t i)
 {
     tinystl::string buffer;
-    uint16_t count;
-    memcpy(&count, t->base, sizeof count); // header: count
+    uint16_t count = t->count;
     if (i >= count)
         return buffer;
 
     const uint16_t *offsets = (const uint16_t *)(t->base + 2); // gets offset value
-    const uint8_t *startoffset = (t->base + offsets[i]);
-    const uint8_t *endoffset = (i + 1 < count) ? t->base + offsets[i + 1]
-                                               : t->base + t->size;
+    const uint16_t *startoffset = (const uint16_t *)(t->base + offsets[i]);
+    const uint16_t *endoffset = (const uint16_t *)((i + 1 < count) ? t->base + offsets[i + 1]
+                                               : t->base + t->size);
 
     size_t len = static_cast<size_t>(endoffset - startoffset);
     buffer.reserve(len*4);
 
-    size_t n = 0;
-    for (const uint8_t *p = startoffset; p + 1 < endoffset; p += 2)
+    for (const uint16_t *p = startoffset; p + 1 < endoffset; p += 2)
     {
         uint16_t token;
-        memcpy(&token, p, sizeof token); // sentence data = uint16_t tokens
+        memcpy(&token, p, sizeof(token)); // sentence data = uint16_t tokens
 
         if (buffer.size() != 0)
             buffer.append(" ", " " + 1);
