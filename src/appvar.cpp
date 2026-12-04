@@ -71,7 +71,7 @@ static bool table_load(const char *name, table_t *table)
     if (!file)
         return false;
     table->base = (const uint8_t *)ti_GetDataPtr(file);
-    if (*(const uint8_t *)table->base != '\0')
+    if (strcmp(name,"FDDICT")!=0)
         table->count = *(const uint16_t *)table->base;
     table->size = ti_GetSize(file);
 
@@ -101,20 +101,23 @@ static tinystl::string table_get(const table_t *t, uint16_t i)
     {
         uint16_t token;
         memcpy(&token, p, sizeof(token)); // sentence data = uint16_t tokens
+        dbg_printf("token: %u\n",token);
 
         if (buffer.size() != 0)
-            buffer.append(" ", " " + 1);
+            buffer.append(" ", &" "[1]);
 
         const char *w = table_get_dict(token);
         buffer.append(w, w + strlen(w));
     }
-
+    dbg_printf("table_get text: %s\n",buffer.c_str());
     return buffer; // returns string at offset
 }
 
 static const char *table_get_dict(uint16_t i)
 {
-    return (const char *)(dict_table.base + i - 257); // returns string at offset
+    dbg_printf("table_get_dict index: %u\n",i);
+    dbg_printf("table_get_dict text: %s\n",(const char *)(dict_table.base + i));
+    return (const char *)(dict_table.base + i); // returns string at offset
 }
 
 static uint8_t get_out_index(uint8_t string_found_index)

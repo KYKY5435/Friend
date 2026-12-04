@@ -10,7 +10,7 @@ from time import *
 
 words = {
         "input":{ 
-            "hello": ["hi", "hello", "hey", "hiya", "howdy", "greetings", "hola", "hewwo", "heya", "henlo", "yo", "ello", "sup"], #modified order + added "ello"
+            "hello": ["hi", "hello", "hey", "hiya", "howdy", "greetings", "hola", "yo", "heya", "hewwo", "henlo", "ello", "sup"], #modified order + added "ello"
             "good_morning": ["gm","good morning","morning"],
             "good_night":["good night","night","goodnight","gn","sleepy","tired","sleep","bed","nap"],
             "how_are_you": ["how are you","how r u","how are u","hows it going","how is it going","how you doing","whats up","wassup","how do you feel","you okay","are you ok","are you okay"],
@@ -682,11 +682,11 @@ def pack(items, path):
                 print(thingy)
                 time.sleep(12) 
             if thingy and thingy[0] != "":
-                temp+=(thingy[0].encode("ascii"))+b"\1"
+                temp+=(thingy[0].encode("ascii"))+b"\0"
             temp+=(struct.pack("<H", localstringsDICT0arr[i][c]))
             if thingy and thingy[-1] != "":
                 temp+=(b""+thingy[-1].encode("ascii"))+b"\1"
-        data.append(temp+b"\0\0")
+        data.append(temp)
     for d in data:
         offsets.append(pos)
         pos += len(d)
@@ -767,7 +767,7 @@ extern const size_t FDOUTPUT_count_len;
 
 stringsDICT0data=[]
 stringsDICT0arr=[]
-offset=257
+offset=0
 test = offset #reserve \0
 
 longest_word = ""
@@ -813,6 +813,7 @@ print(longest_word)
 print(len(longest_word))
 print("@@@@@@@@@@@@@@@@@@@")
 
+"""
 asdads=[]
 for idx, val in enumerate(stringsDICT0data):
     if val % 256 == 0:
@@ -836,7 +837,7 @@ for idx, val in enumerate(stringsDICT0data):
         print(f"AT INDEX: {stringsDICT0data[idx]}")
 for idx in asdads:
     stringsDICT0arr[idx-1] += "\0"
-        
+"""     
 
 for i in [',','.','!','?','(',')']:
     d = (ord(i) + offset)
@@ -865,4 +866,4 @@ for s in stringsDICT0arr:
     data.append(s.encode("ascii") + b"\0") ##do items in char
 
 with open("FDDICT.bin", "wb") as f:
-    f.write(b"\0"+b"".join(data))
+    f.write(b"".join(data))
