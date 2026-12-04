@@ -76,7 +76,6 @@ extern const uint8_t FDINPUT_count[] = {
 };
 extern const size_t FDINPUT_count_len = sizeof(FDINPUT_count);
 
- /*
 //index start of new topic in FDOUTPUT
 extern const uint8_t FDOUTPUT_pointer[] = {
 	0,
@@ -127,7 +126,8 @@ extern const uint8_t FDOUTPUT_count[] = {
 };
 extern const size_t FDOUTPUT_count_len = sizeof(FDOUTPUT_count);
 
- /*
+/*
+
 //index start of new topic in FDINPUT
 extern const uint8_t FDINPUT_pointer[] = {
 	0,
@@ -178,7 +178,6 @@ extern const uint8_t FDINPUT_count[] = {
 };
 extern const size_t FDINPUT_count_len = sizeof(FDINPUT_count);
 
- /*
 //index start of new topic in FDOUTPUT
 extern const uint8_t FDOUTPUT_pointer[] = {
 	0,
@@ -229,7 +228,6 @@ extern const uint8_t FDOUTPUT_count[] = {
 };
 extern const size_t FDOUTPUT_count_len = sizeof(FDOUTPUT_count);
 
- /*
 */
 
 extern const size_t longest_word = 16;
