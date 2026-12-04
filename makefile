@@ -24,3 +24,4 @@ $(BINDIR)/FDINPUT.8xv $(BINDIR)/FDOUTPUT.8xv &: compiletextBIN.py | $(BINDIR)
 	python compiletextBIN.py
 	convbin -i FDINPUT.bin  -o $(BINDIR)/FDINPUT.8xv  -j bin -k 8xv -n FDINPUT -r
 	convbin -i FDOUTPUT.bin -o $(BINDIR)/FDOUTPUT.8xv -j bin -k 8xv -n FDOUTPUT -r
+	convbin -i FDDICT.bin -o $(BINDIR)/FDDICT.8xv -j bin -k 8xv -n FDDICT -r
