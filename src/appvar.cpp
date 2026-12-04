@@ -17,14 +17,15 @@ typedef struct
 {
     const uint8_t *base;
     uint16_t count; // sadly uint16_t but its not a game so who cares
+    uint16_t size;
 } table_t;
 
-static table_t input_table, output_table, dict_table/*note no count*/;
+static table_t input_table, output_table, dict_table /*note no count*/;
 
 // define functions
 
 static bool table_load(const char *name, table_t *table);
-static const char *table_get(const table_t *t, uint16_t i);
+static tinystl::string table_get(const table_t *t, uint16_t i);
 static const char *table_get_dict(uint16_t i);
 const char *get_reply(const char *input);
 tinystl::string to_lowercase(const char *str);
@@ -72,6 +73,7 @@ static bool table_load(const char *name, table_t *table)
     table->base = (const uint8_t *)ti_GetDataPtr(file);
     if (table->base[0] != '\0')
         table->count = *(const uint16_t *)table->base;
+    table->size = ti_GetSize(file);
 
     ti_Close(file);
     return true;
@@ -80,23 +82,50 @@ static bool table_load(const char *name, table_t *table)
 /*
 Get string from table
 */
-static const char *table_get(const table_t *t, uint16_t i)
+static tinystl::string table_get(const table_t *t, uint16_t i)
 {
+    tinystl::string buffer;
+    uint16_t count;
+    memcpy(&count, t->base, sizeof count); // header: count
+    if (i >= count)
+        return buffer;
+
     const uint16_t *offsets = (const uint16_t *)(t->base + 2); // gets offset value
-    return table_get_dict((const uint16_t)(t->base + offsets[i]));               // returns string at offset
+    const uint8_t *startoffset = (t->base + offsets[i]);
+    const uint8_t *endoffset = (i + 1 < count) ? t->base + offsets[i + 1]
+                                               : t->base + t->size;
+
+    size_t len = static_cast<size_t>(endoffset - startoffset);
+    buffer.reserve(len*4);
+
+    size_t n = 0;
+    for (const uint8_t *p = startoffset; p + 1 < endoffset; p += 2)
+    {
+        uint16_t token;
+        memcpy(&token, p, sizeof token); // sentence data = uint16_t tokens
+
+        if (buffer.size() != 0)
+            buffer.append(" ", " " + 1);
+
+        const char *w = table_get_dict(token);
+        buffer.append(w, w + strlen(w));
+        buffer.append(" ", " ");
+    }
+
+    return buffer; // returns string at offset
 }
 
-static const char *table_get_dict(uint16_t i) {
-    return (const char *)(dict_table.base+i-256);               // returns string at offset
+static const char *table_get_dict(uint16_t i)
+{
+    return (const char *)(dict_table.base + i - 257); // returns string at offset
 }
-
 
 static uint8_t get_out_index(uint8_t string_found_index)
 {
     Sentences index = {};
     for (uint8_t a = 0; a < FDINPUT_pointer_len; a++)
     {
-        if (a == FDINPUT_pointer_len-1 || string_found_index < FDINPUT_pointer[a+1])
+        if (a == FDINPUT_pointer_len - 1 || string_found_index < FDINPUT_pointer[a + 1])
         {
             dbg_printf("\nindex2: %u\n", a);
             index = (Sentences)a;
@@ -114,26 +143,29 @@ const char *get_reply(const char *input)
     tinystl::string buffer = to_lowercase(input);
     for (uint16_t i = 0; i < input_table.count; i++)
     {
-        if (strcmp(buffer.c_str(), table_get(&input_table, i)) == 0)
+        if (strcmp(buffer.c_str(), table_get(&input_table, i).c_str()) == 0)
         {
             /*add ability to difficiate i for response back*/
             dbg_printf("\nindex1: %u\n", i);
             uint8_t j = get_out_index(i);
-            return table_get(&output_table, FDOUTPUT_pointer[j] + rand() /*cause random*/ % FDOUTPUT_count[j]);
+            return table_get(&output_table, FDOUTPUT_pointer[j] + rand() /*cause random*/ % FDOUTPUT_count[j]).c_str();
         }
     }
     return NULL;
 }
 
-tinystl::string to_lowercase(const char *str) {
+tinystl::string to_lowercase(const char *str)
+{
     tinystl::string result;
-    if (str == nullptr) return result;
+    if (str == nullptr)
+        return result;
 
     size_t len = strlen(str);
     result.reserve(len);
-    for (; *str; ++str) {
+    for (; *str; ++str)
+    {
         char c = (char)tolower((unsigned char)*str);
-        result.append(&c, &c+1);
+        result.append(&c, &c + 1);
     }
     return result;
 }

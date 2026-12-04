@@ -686,7 +686,7 @@ def pack(items, path):
             temp+=(struct.pack("<H", localstringsDICT0arr[i][c]))
             if thingy and thingy[-1] != "":
                 temp+=(b""+thingy[-1].encode("ascii"))+b"\1"
-        data.append(temp+b"\0")
+        data.append(temp+b"\0\0")
     for d in data:
         offsets.append(pos)
         pos += len(d)
