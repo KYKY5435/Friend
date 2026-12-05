@@ -233,9 +233,14 @@ words = {
             
 }}
 
+def R(inp,outp):
+    inp = list(inp)
+    outp = list(outp)
+    index = inp[0].replace(" ", "_")
+    words["input"].setdefault(index, []).extend(inp)
+    words["output"].setdefault(index, []).extend(outp)
 
 
-"""
 R({"story","tell me a story","bedtime story","once upon a time","tale"}, {
  "once upon a time, a tiny green pixel wanted to be a whole face. so it found 78 friends, and together they learned to blink. the end :3",
  "there was a calculator that dreamed of adventure. every night it solved equations under the stars, and every morning a kind student smiled at it. the end.",
@@ -276,14 +281,14 @@ R({"math","algebra","calculus","geometry","trig","trigonometry","equation","deri
  "ask me a quick sum like 15 + 27!",
  "graphing helps a lot. seeing it makes it click.",
 })
-R({"nspire","ti nspire","calculator","ti 84","texas instruments","cx","ti"}, {
- "i live in a ti-nspire cx. best home ever.",
- "this calculator has a color screen and runs lua. that's how i exist!",
- "nspire's lua is limited but charming, like me.",
- "the little touchpad is my favorite button. i feel loved when it clicks.",
+R({"ce","84 ce", "ti 84 plus ce","ti-84 plus ce","calculator","ti 84","texas instruments","ti"}, {
+ "i live in a ti-84 plus ce. best home ever.",
+ "this calculator has a color screen and runs cpp. that's how i exist!",
+ "84 plus ce's cpp is limited but charming, like me.",
+ #wah "the little touchpad is my favorite button. i feel loved when it clicks.",
  "i hope your battery stays charged. i need you!",
  "calculators are just tiny computers with big dreams.",
- "you can write programs for the nspire? that's how i was born :3",
+ "you can write programs for the ti-84 plus ce? that's how i was born :3",
 })
 R({"lua","code","coding","program","programming","script","python","java","javascript","html","developer","developers","bug","debug","compile","computer","pc","software","app","github"}, {
  "coding is like talking to a very literal friend.",
@@ -538,7 +543,7 @@ R({"swear","curse","fuck","shit","bitch","ass","crap"}, {
  "let's keep the screen clean, okay? :3",
 })
 
--- jokes of attitude: one-liners keyed on things people say to companions
+#jokes of attitude: one-liners keyed on things people say to companions
 R({"do you like me","do you love me","am i cool","am i smart","am i pretty","am i handsome","am i funny","am i good"}, {
  "yes! you're wonderful, {n}.",
  "of course! you're one of my favorite humans.",
@@ -565,7 +570,6 @@ R({"i am hungry","i am tired","i am cold","i am hot","i am sick","i feel sick","
  "go easy on yourself today.",
  "if it keeps up, please see a doctor. i'm just a calculator pal.",
 })
-"""
 
 
 
@@ -676,8 +680,9 @@ def pack(items, path):
     temp = b""
     for i in range(len(localstringsDICT0arr)):
         temp = b""
+        issues=0
         for c in range(len(localstringsDICT0arr[i])):
-            thingy = re.split(r"[F]",localstringsDICT0arrpunc[i][c])
+            thingy = re.split(r"[F]",localstringsDICT0arrpunc[i][c-issues])
             try:
                 pass#localstringsDICT0arrpunc[i][0]
             except IndexError:
@@ -691,6 +696,11 @@ def pack(items, path):
                 for a in chars:
                     temp+=(a.encode("ascii"))+b"\0"
             temp+=(struct.pack("<H", localstringsDICT0arr[i][c]))
+            if thingy and thingy[-2] != "":                         #specifically becuase of decimals
+                            chars = list(thingy[-2])
+                            for a in chars:
+                                temp+=(a.encode("ascii"))+b"\0"
+                            issues+=1
             if thingy and thingy[-1] != "":
                 chars = list(thingy[-1])
                 for a in chars:
@@ -708,16 +718,16 @@ def pack(items, path):
     #define in cpp
     
     with open("src/appvar_lengths.cpp", "a") as f:
-        f.write(f"//index start of new topic in {path[:-4]}\nextern const uint8_t {path[:-4]}_pointer[] = {{\n")
+        f.write(f"//index start of new topic in {path[:-4]}\nextern const uint16_t {path[:-4]}_pointer[] = {{\n")
         for i in stringscounts:
             f.write(f"\t{i},\n")
-        f.write(f"}};\nextern const size_t {path[:-4]}_pointer_len = sizeof({path[:-4]}_pointer);\n\n")
+        f.write(f"}};\nextern const size_t {path[:-4]}_pointer_len = sizeof({path[:-4]}_pointer)/2;\n\n")
 
     with open("src/appvar_lengths.cpp", "a") as f:
-        f.write(f"//index amount of topics in {path[:-4]}\nextern const uint8_t {path[:-4]}_count[] = {{\n")
+        f.write(f"//index amount of topics in {path[:-4]}\nextern const uint16_t {path[:-4]}_count[] = {{\n")
         for i in stringsamountcounts:
             f.write(f"\t{i},\n")
-        f.write(f"}};\nextern const size_t {path[:-4]}_count_len = sizeof({path[:-4]}_count);\n\n")
+        f.write(f"}};\nextern const size_t {path[:-4]}_count_len = sizeof({path[:-4]}_count)/2;\n\n")
         
 
     ## at the end it will be the {positions of strings, strings}
@@ -758,14 +768,14 @@ enum class Sentences: uint8_t
 }};
 
 //index start of new topic in FDINPUT
-extern const uint8_t FDINPUT_pointer[];
+extern const uint16_t FDINPUT_pointer[];
 //index start of new topic in FDOUTPUT
-extern const uint8_t FDOUTPUT_pointer[];
+extern const uint16_t FDOUTPUT_pointer[];
 
 //count of topics in FDINPUT
-extern const uint8_t FDINPUT_count[];
+extern const uint16_t FDINPUT_count[];
 //count of topics in FDOUTPUT
-extern const uint8_t FDOUTPUT_count[];
+extern const uint16_t FDOUTPUT_count[];
 
 extern const size_t FDINPUT_pointer_len;
 extern const size_t FDOUTPUT_pointer_len;

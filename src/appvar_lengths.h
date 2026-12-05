@@ -25,18 +25,55 @@ enum class Sentences: uint8_t
 	bored,
 	joke,
 	fun_fact,
+	once_upon_a_time,
+	dating,
+	studying,
+	geometry,
+	texas_instruments,
+	coding,
+	game,
+	sing,
+	videos,
+	breakfast,
+	juice,
+	doggo,
+	rocket,
+	weather,
+	yesterday,
+	what_can_you_do,
+	yep,
+	no_way,
+	idk,
+	reason,
+	what_is_life,
+	secrets,
+	colour,
+	hope,
+	parents,
+	pixels,
+	i_am_bored_of_you,
+	mean,
+	football,
+	airplane,
+	thanksgiving,
+	instagram,
+	ass,
+	am_i_good,
+	are_you_lonely,
+	can_you_hear_me,
+	i_am_sick,
 
 };
 
 //index start of new topic in FDINPUT
-extern const uint8_t FDINPUT_pointer[];
+extern const uint16_t FDINPUT_pointer[];
 //index start of new topic in FDOUTPUT
-extern const uint8_t FDOUTPUT_pointer[];
+extern const uint16_t FDOUTPUT_pointer[];
 
 //count of topics in FDINPUT
-extern const uint8_t FDINPUT_count[];
+extern const uint16_t FDINPUT_count[];
 //count of topics in FDOUTPUT
-extern const uint8_t FDOUTPUT_count[];
+extern const uint16_t FDOUTPUT_count[];
 
 extern const size_t FDINPUT_pointer_len;
 extern const size_t FDOUTPUT_pointer_len;

@@ -156,10 +156,10 @@ static const char *table_get_dict(uint16_t i)
     return (const char *)(dict_table.base + i); // returns string at offset
 }
 
-static uint8_t get_out_index(uint8_t string_found_index)
+static uint16_t get_out_index(uint16_t string_found_index)
 {
     Sentences index = {};
-    for (uint8_t a = 0; a < FDINPUT_pointer_len; a++)
+    for (uint16_t a = 0; a < FDINPUT_pointer_len; a++)
     {
         if (a == FDINPUT_pointer_len - 1 || string_found_index < FDINPUT_pointer[a + 1])
         {
@@ -169,7 +169,7 @@ static uint8_t get_out_index(uint8_t string_found_index)
         }
     }
 
-    return (uint8_t)index;
+    return (uint16_t)index;
 }
 /*
 Replay
@@ -183,7 +183,9 @@ const tinystl::string get_reply(const char *input)
         {
             /*add ability to difficiate i for response back*/
             dbg_printf("\nindex1: %u\n", i);
-            uint8_t j = get_out_index(i);
+            uint16_t j = get_out_index(i);
+            dbg_printf("\nindex3: %u\n", j);
+            dbg_printf("\nFDOUTPUT_pointer: %u\n", FDOUTPUT_pointer[j]);
             return table_get(&output_table, FDOUTPUT_pointer[j] + rand() /*cause random*/ % FDOUTPUT_count[j]);
         }
     }
