@@ -237,6 +237,8 @@ def R(inp,outp):
     inp = list(inp)
     outp = list(outp)
     index = inp[0].replace(" ", "_").replace("-", "_")+"_"
+    if index[:1].isdigit():
+        index = inp[1].replace(" ", "_").replace("-", "_")+"_"
     words["input"].setdefault(index, []).extend(inp)
     words["output"].setdefault(index, []).extend(outp)
 
@@ -281,7 +283,7 @@ R({"math","algebra","calculus","geometry","trig","trigonometry","equation","deri
  "ask me a quick sum like 15 + 27!",
  "graphing helps a lot. seeing it makes it click.",
 })
-R({"ce", "ti 84 plus ce","ti-84 plus ce","calculator","ti 84","texas instruments","ti"}, {
+R({"ce", "84 ce", "ti 84 plus ce","ti-84 plus ce","calculator","ti 84","texas instruments","ti"}, {
  "i live in a ti-84 plus ce. best home ever.",
  "this calculator has a color screen and runs cpp. that's how i exist!",
  "84 plus ce's cpp is limited but charming, like me.",
@@ -1428,6 +1430,8 @@ def pack(items, path):
     pos=2 + 2 * len(localstringsDICT0arr)
     offsets=[]
 
+    debugging = False
+
     temp = b""
     for i in range(len(localstringsDICT0arr)):
         temp = b""
@@ -1457,16 +1461,65 @@ def pack(items, path):
                 for a in chars:
                     temp+=(a.encode("ascii"))+b"\0"
             temp+=(struct.pack("<H", localstringsDICT0arr[i][c]))
-            for b in range(len(thingy)-1):
+            temping = 0
+            for b in range(len(thingy)-2):
+                if False and debugging:
+                    print(b)
+                    print(localstringsDICT0arr[i])
+                    print(localstringsDICT0arrpunc[i])
+                    print(len(localstringsDICT0arr[i]))
+                    print(len(localstringsDICT0arrpunc[i])+issues)
+                    print(localstringsDICT0arrpunc[i][c-issues])
+                    input()
                 if thingy and thingy[b+1] != "":                         #specifically becuase of decimals
+                                #"""
+                                print('---')
+                                print(b+1)
+                                print(c)
+                                debugging=True
+                                print(i)
+                                print(thingy)
+                                print(localstringsDICT0arr[i])
+                                print(localstringsDICT0arrpunc[i])
+                                print(localstringsDICT0arrpunc[i][c-issues])
+                                print(stringsDICT0arr[stringsDICT0data.index(localstringsDICT0arr[i][c])])
+                                print(localstringsDICT0arrpunc[i])
+                                print(re.split(r"[F]",localstringsDICT0arrpunc[i][c-issues-1]))
+                                print(issues)
+                                print(list(thingy[b+1]))
+                                #input()
+                                #"""
+
                                 chars = list(thingy[b+1])
+                                print(chars)
                                 for a in chars:
                                     temp+=(a.encode("ascii"))+b"\0"
-                                issues+=1
+                                
+                                temping+=1
+                                s2 = localstringsDICT0arrpunc[i][c-issues]
+                                localstringsDICT0arrpunc[i][c-issues] = s2[:b+1] + "F" + s2[b + 2:]
+                                print(s2)
+                                print(localstringsDICT0arrpunc[i][c-issues])
+                                print(localstringsDICT0arrpunc[i])
+                                print(temp)
+                                #input()
+            issues+=temping
+            if temping:
+                continue
             if thingy and thingy[-1] != "":
                 chars = list(thingy[-1])
                 for a in chars:
                     temp+=(a.encode("ascii"))+b"\0"
+            
+            if False and debugging and stringsDICT0arr[stringsDICT0data.index(localstringsDICT0arr[i][c])] == "618":
+                print("!@#!@#!@#@!#@!")
+                print(localstringsDICT0arrpunc[i])
+                print(localstringsDICT0arr[i])
+                print(len(thingy))
+                print(thingy)
+                print(stringsDICT0arr[stringsDICT0data.index(localstringsDICT0arr[i][c])])
+                print(temp)
+                input()
         data.append(temp)
     for d in data:
         offsets.append(pos)
