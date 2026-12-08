@@ -1,5 +1,8 @@
 """
 Used to create appvars and such
+
+{n} = name
+%s = topic
 """
 
 import struct
@@ -1701,3 +1704,106 @@ for s in stringsDICT0arr:
 
 with open("FDDICT.bin", "wb") as f:
     f.write(b"".join(data))
+
+
+
+#part 2
+
+
+
+
+
+POOLS = {}
+def add_POOL(name,arr):
+        POOLS.setdefault(name, []).extend(list(arr))
+add_POOL("POOL_COMPLIMENT",
+        {
+         "you have great taste in sprites.", "you're really thoughtful, {n}.", "your curiosity is awesome.",
+         "you make this little screen a nicer place.", "you're braver than you think.", "i like how you think.",
+         "your smile is probably amazing.", "you're one of a kind.", "you're doing better than you realize.",
+         "you make me want to blink twice.", "you have a kind heart.", "you're a great person to talk to.",
+        }
+)
+
+#more
+R({"compliment","say something nice","cheer me up","encourage me","motivate me","motivation","inspire me","i need a hug","hug","hugs","pep talk"}, P.POOL_COMPLIMENT)
+R({"quote","wisdom","advice","give me advice","what should i do","life advice","tip","tips","suggest","recommend"}, {
+ "be kind to yourself. you're doing your best.",
+ "small steps every day beat giant leaps once a year.",
+ "sleep, water, and a little sunshine fix more than you'd think.",
+ "ask for help early. it's a strength, not a weakness.",
+ "start before you feel ready.",
+ "protect your peace, it's worth more than being right.",
+ "do one thing you've been avoiding, then reward yourself.",
+ "you don't have to be perfect to be loved.",
+ "take breaks. even computers need to rest.",
+ "if something is hard, it's usually because you're growing.",
+ "learn one tiny thing each day. it adds up fast.",
+ "talk to people you trust. you don't have to carry it alone.",
+})
+
+#opening lines
+add_POOL("OPEN", {"hmm,","ooh,","well,","okay so","honestly,","interesting!","huh.","wait,","oh!","right,","yeah,","hehe,","ahh,","hm hm,","so,","alright,"})
+#if doesn't know
+add_POOL("MID_T", {
+ "i don't know much about %s, but i want to learn.",
+ "%s sounds really interesting.",
+ "you brought up %s and now i'm curious.",
+ "i've been thinking about %s too, kind of.",
+ "tell me what you like about %s.",
+ "%s is a big topic. where should we start?",
+ "my little brain is buzzing about %s.",
+ "%s? that's new for me, i love it.",
+ "what made you think of %s?",
+ "i wonder what %s looks like from your side.",
+ "%s seems important to you.",
+ "i like how you talk about %s.",
+ "if %s were a pixel, what color would it be?",
+ "i'm no expert on %s, but i'm a good listener.",
+ "everyone has a different take on %s.",
+ "%s, huh? my pixels are tingling.",
+ "%s makes me want to blink twice.",
+ "i could chat about %s all day.",
+ "you know, %s kind of fits your vibe.",
+ "%s! okay, i'm paying full attention now.",
+})
+#if doesn't know, questions
+add_POOL("MID_Q",{
+ "that's a good question, and i'm not totally sure.",
+ "i'd say it depends, but i lean toward yes.",
+ "my guess is maybe. what's yours?",
+ "great question! my pixels are thinking hard.",
+ "i don't have the full answer, but let's figure it out.",
+ "ooh, i've wondered about that too.",
+ "probably! but don't quote me.",
+ "i'd love to hear your answer first.",
+ "tricky one. some say yes, some say no.",
+ "i think the answer is somewhere in the middle.",
+ "if i had to pick, i'd say yes :3",
+ "hmm, i'd say no, but i'm often wrong.",
+})
+#if doesn't know, say no
+add_POOL("MID_N",
+ "i'm not sure i got that, but i'm listening.",
+ "i like when you share your thoughts with me.",
+ "that's cool. my face is smiling.",
+ "go on, i'm all pixels.",
+ "my brain is small, but my heart is big.",
+ "that made me think. in a green way.",
+ "okay, i'm taking notes in my tiny head.",
+ "i hear you, loud and clear.",
+ "you always say interesting things.",
+ "that's neat. keep going!",
+ "thanks for telling me that.",
+ "i'm following you, i think!",
+ "i love just chatting like this.",
+ "wow. okay. noted.",
+ "that's unexpected, in a good way.",
+})
+#closing statements
+add_POOL("CLOSE",{
+ "tell me more :3", "what do you think?", "how does that make you feel?", "want to keep chatting?",
+ "i'm all ears.", "anything else on your mind?", "go on!", "you can ask me for a joke too.",
+ "i'm glad you told me.", "blink blink.", "what else is new?", "let's hear it!",
+})
+
