@@ -245,6 +245,11 @@ def R(inp,outp):
     words["input"].setdefault(index, []).extend(inp)
     words["output"].setdefault(index, []).extend(outp)
 
+def MORE(where, outp):
+    outp = list(outp)
+    index = where.replace(" ", "_").replace("-", "_")+"_"
+    words["output"][index].extend(outp)
+
 
 R({"story","tell me a story","bedtime story","once upon a time","tale"}, {
  "once upon a time, a tiny green pixel wanted to be a whole face. so it found 78 friends, and together they learned to blink. the end :3",
@@ -1726,7 +1731,7 @@ add_POOL("POOL_COMPLIMENT",
 )
 
 #more
-R({"compliment","say something nice","cheer me up","encourage me","motivate me","motivation","inspire me","i need a hug","hug","hugs","pep talk"}, P.POOL_COMPLIMENT)
+R({"compliment","say something nice","cheer me up","encourage me","motivate me","motivation","inspire me","i need a hug","hug","hugs","pep talk"}, POOLS.POOL_COMPLIMENT)
 R({"quote","wisdom","advice","give me advice","what should i do","life advice","tip","tips","suggest","recommend"}, {
  "be kind to yourself. you're doing your best.",
  "small steps every day beat giant leaps once a year.",
@@ -1822,6 +1827,6 @@ let say said see look going gonna wanna lets thing things really maybe""".split(
 def countTotal():
   n = test # or amount_count (output) CHECK
   #for _, r in ipairs(RULES) do n = n + #r.r end
-  local gen = #P.OPEN * #P.MID_T * #P.CLOSE + #P.OPEN * #P.MID_Q * #P.CLOSE + #P.OPEN * #P.MID_N * #P.CLOSE
+  gen = #P.OPEN * #P.MID_T * #P.CLOSE + #P.OPEN * #P.MID_Q * #P.CLOSE + #P.OPEN * #P.MID_N * #P.CLOSE
   return n, gen, n + gen
 
