@@ -1823,10 +1823,15 @@ must does did doing done also like want need know tell please make made get got
 let say said see look going gonna wanna lets thing things really maybe""".split())
 )
 
-
+# ;93/ lol
+# doesn't do anything
 def countTotal():
-  n = test # or amount_count (output) CHECK
-  #for _, r in ipairs(RULES) do n = n + #r.r end
-  gen = #P.OPEN * #P.MID_T * #P.CLOSE + #P.OPEN * #P.MID_Q * #P.CLOSE + #P.OPEN * #P.MID_N * #P.CLOSE
-  return n, gen, n + gen
+  global test
+  global P
+  n = test # or amount_count (output) CHECK LATER
+  #already done above maybe for _, r in ipairs(RULES) do n = n + #r.r end
+  gen = len(P.OPEN) * (len(P.MID_T) + len(P.MID_Q) + len(P.MID_N)) * len(P.CLOSE)
+  # #P.OPEN * #P.MID_T * #P.CLOSE + #P.OPEN * #P.MID_Q * #P.CLOSE + #P.OPEN * #P.MID_N * #P.CLOSE
+  return [n, gen, n + gen]
+
 
