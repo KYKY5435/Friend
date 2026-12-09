@@ -1783,7 +1783,7 @@ add_POOL("MID_Q",{
  "hmm, i'd say no, but i'm often wrong.",
 })
 #if doesn't know, say no
-add_POOL("MID_N",
+add_POOL("MID_N", {
  "i'm not sure i got that, but i'm listening.",
  "i like when you share your thoughts with me.",
  "that's cool. my face is smiling.",
@@ -1806,4 +1806,22 @@ add_POOL("CLOSE",{
  "i'm all ears.", "anything else on your mind?", "go on!", "you can ask me for a joke too.",
  "i'm glad you told me.", "blink blink.", "what else is new?", "let's hear it!",
 })
+
+
+
+add_POOL("STOP", 
+        set("""the and for are but not you your yours with that this what when
+where who why how can will just have has had was were been being from they them
+their then than about into over under again once here there some more most such
+only own same too very cant dont isnt arent wont would could should shall might
+must does did doing done also like want need know tell please make made get got
+let say said see look going gonna wanna lets thing things really maybe""".split())
+)
+
+
+def countTotal():
+  n = test # or amount_count (output) CHECK
+  #for _, r in ipairs(RULES) do n = n + #r.r end
+  local gen = #P.OPEN * #P.MID_T * #P.CLOSE + #P.OPEN * #P.MID_Q * #P.CLOSE + #P.OPEN * #P.MID_N * #P.CLOSE
+  return n, gen, n + gen
 
