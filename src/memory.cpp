@@ -8,6 +8,8 @@
 #include <fileioc.h>
 #include <ctype.h>
 
+#include <stdbool.h>
+
 #include "appvar_lengths.h"
 
 #include "basis/array.cpp"
@@ -69,11 +71,9 @@ Chat C = {
  const char *EXT = {}, *KBX = {};
 
 bool isalnum(unsigned char c) {
-    uint8_t int_c = (uint8_t)c;
-    if (0x8 <= int_c && int_c <= 0x9) {
-        return true;
-    }
-    return false;
+    return (c >= '0' && c <= '9') ||
+           (c >= 'A' && c <= 'Z') ||
+           (c >= 'a' && c <= 'z');
 }
 
 tinystl::string trim(const tinystl::string& s) {
@@ -102,7 +102,7 @@ tinystl::string slug(const tinystl::string& s) {
     
     for (size_t i = 0; i < s.size(); ++i) {
         unsigned char c = static_cast<unsigned char>(str[i]);
-        if (/*is c, A-Z, a-z, 0-9*/ true) {
+        if (isalnum(c)) {
             char lower_c = static_cast<char>(/*lowercase (c)*/);
             out.append(&lower_c, 1);
             prev_underscore = false;
