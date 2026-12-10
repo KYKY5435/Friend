@@ -67,3 +67,55 @@ Chat C = {
 
 //hooks filled in by the knowledge module
  const char *EXT = {}, *KBX = {};
+
+bool isalnum(unsigned char c) {
+    uint8_t int_c = (uint8_t)c;
+    if (0x8 <= int_c && int_c <= 0x9) {
+        return true;
+    }
+    return false;
+}
+
+tinystl::string trim(const tinystl::string& s) {
+    const char* str = s.c_str();
+    size_t len = s.size();
+    
+    size_t start = 0;
+    while (start < len && str[start]==' ') {
+        start++;
+    }
+    
+    size_t end = len;
+    while (end > start && str[end-1]==' ') {
+        end--;
+    }
+    
+    return tinystl::string(str + start, end - start);
+}
+
+tinystl::string slug(const tinystl::string& s) {
+    tinystl::string out;
+    out.reserve(s.size());
+    
+    const char* str = s.c_str();
+    bool prev_underscore = true; //skip leading _
+    
+    for (size_t i = 0; i < s.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(str[i]);
+        if (/*is c, A-Z, a-z, 0-9*/ true) {
+            char lower_c = static_cast<char>(/*lowercase (c)*/);
+            out.append(&lower_c, 1);
+            prev_underscore = false;
+        } else if (!prev_underscore) {
+            out.append("_", 1);
+            prev_underscore = true;
+        }
+    }
+    
+    //remove trailing underscore if one was added
+    if (!out.empty() && out.c_str()[out.size() - 1] == '_') {
+        return tinystl::string(out.c_str(), out.size() - 1);
+    }
+    
+    return out;
+}
