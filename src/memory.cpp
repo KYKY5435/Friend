@@ -119,3 +119,25 @@ tinystl::string slug(const tinystl::string& s) {
     
     return out;
 }
+
+void memory() {
+}
+
+void add_memory() {
+}
+
+void delete_memory() {
+}
+
+void brain(tinystl::string input) {
+    /*
+    want to do:
+    1. commands 
+    2. jokes
+    3. riddles
+    4. favorite stuff
+    5. pull from appvars (FDOUT)
+    6. dictionary if nothing else 
+    */
+    input = trim(input)
+}
