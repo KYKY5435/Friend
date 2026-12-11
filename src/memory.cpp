@@ -41,32 +41,6 @@ const uint16_t *D = {};
 bool restored = false, booted = false;
 
 typedef struct {
-tinystl::string last_input;
-tinystl::string last_output;
-tinystl::string this_input;
-tinystl::string this_output;
-
-uint8_t age;
-
-/*
-    void *hist;
-    void *topics;
-    int turn, soft, rep;
-    void *cb;
-    void *expect;
-    const char *lastBot, *lastUser, *lastS;
-    void *lastRule;
-    const char *topicName, *topicWord;
-    void *riddle;
-    int tries;
-    void *petkind;
-    void *rdeck;
-    void *x, *m, *focus, *redo, *intent;
-    long t0;
-*/
-} Chat;
-
-typedef struct {
 uint8_t day = 0;
 uint8_t month = 0;
 uint8_t year = 0;
@@ -143,14 +117,19 @@ gerbil,
 ferret,
 puppy,
 kitten
-}
+};
+
+enum class Relatives : uint8_t {
+none=0,
+friend,bestie,bff,brother,sister,mom,dad,mother,father,girlfriend,boyfriend,partner,crush,cousin,teacher,grandma,grandpa,roommate,wife,husband
+};
 
 typedef struct {
 Event event = 0;
 Date date;
 } Future_Event
 
-typdef struct {
+typedef struct {
 Pet favorite = 0;
 uint24_t amount = 0;
 //uint24_t amount_dead = 0; 
@@ -158,24 +137,53 @@ tinystl::string favorite_name;
 } Pets;
 
 typedef struct {
+Relative favorite = 0;
+tinystl::string favorite_name=0;
+uint8_t amount =0;
+}
+
+typedef struct {
 Job job = 0;
 Event event = 0;
 Future_Event future_event;
 Mood mood; 
 Pets pets;
+Relative 
 
 } Has;
 
-Chat C = {
-    .hist = NULL, .topics = NULL,
-    .turn = 0, .soft = 0, .rep = 0,
-    .cb = NULL, .expect = NULL,
-    .lastBot = "", .lastUser = "", .lastS = "",
-    .lastRule = NULL, .topicName = NULL, .topicWord = NULL,
-    .riddle = NULL, .tries = 0, .petkind = NULL, .rdeck = NULL,
-    .x = NULL, .m = NULL, .focus = NULL, .redo = NULL, .intent = NULL,
-    .t0 = 0
-};
+
+typedef struct {
+tinystl::string last_input;
+tinystl::string last_output;
+tinystl::string this_input;
+tinystl::string this_output;
+
+uint8_t age = 0;
+
+tinystl::string last_topic;
+tinystl::string topic;
+
+Has has;
+/*
+    void *hist;
+    void *topics;
+    int turn, soft, rep;
+    void *cb;
+    void *expect;
+    const char *lastBot, *lastUser, *lastS;
+    void *lastRule;
+    const char *topicName, *topicWord;
+    void *riddle;
+    int tries;
+    void *petkind;
+    void *rdeck;
+    void *x, *m, *focus, *redo, *intent;
+    long t0;
+*/
+} Chat;
+
+Chat C;
 
 //hooks filled in by the knowledge module
  const char *EXT = {}, *KBX = {};
