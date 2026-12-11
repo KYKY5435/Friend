@@ -53,7 +53,7 @@ typedef struct {
 } Mood;
 
 //can be used for dates?? or if they like??
-enum class Events : uint8_t { 
+enum class Event : uint8_t { 
 none = 0,
 test,
 exam,
@@ -119,37 +119,55 @@ puppy,
 kitten
 };
 
-enum class Relatives : uint8_t {
+enum class Relative : uint8_t {
 none=0,
-friend,bestie,bff,brother,sister,mom,dad,mother,father,girlfriend,boyfriend,partner,crush,cousin,teacher,grandma,grandpa,roommate,wife,husband
+friend_,
+bestie,
+bff,
+brother,
+sister,
+mom,
+dad,
+mother,
+father,
+girlfriend,
+boyfriend,
+partner,
+crush,
+cousin,
+teacher,
+grandma,
+grandpa,
+roommate,
+wife,
+husband
 };
 
 typedef struct {
-Event event = 0;
+Event event;
 Date date;
-} Future_Event
+} Future_Event;
 
 typedef struct {
-Pet favorite = 0;
+Pet favorite;
 uint24_t amount = 0;
 //uint24_t amount_dead = 0; 
 tinystl::string favorite_name;
 } Pets;
 
 typedef struct {
-Relative favorite = 0;
+Relative favorite;
 tinystl::string favorite_name=0;
 uint8_t amount =0;
-}
+} Relatives;
 
 typedef struct {
-Job job = 0;
-Event event = 0;
+Job job;
+Event event;
 Future_Event future_event;
 Mood mood; 
 Pets pets;
-Relative 
-
+Relatives relative;
 } Has;
 
 
@@ -221,17 +239,17 @@ tinystl::string slug(const tinystl::string& s) {
     for (size_t i = 0; i < s.size(); ++i) {
         unsigned char c = static_cast<unsigned char>(str[i]);
         if (isalnum(c)) {
-            char lower_c = static_cast<char>(/*lowercase (c)*/);
-            out.append(&lower_c, 1);
+            char lower_c = (char)(tolower(c));
+            out.append(&lower_c, &lower_c+1);
             prev_underscore = false;
         } else if (!prev_underscore) {
-            out.append("_", 1);
+            out.append("_", &"_"[1]);
             prev_underscore = true;
         }
     }
     
     //remove trailing underscore if one was added
-    if (!out.empty() && out.c_str()[out.size() - 1] == '_') {
+    if (out.size() && out.c_str()[out.size() - 1] == '_') {
         return tinystl::string(out.c_str(), out.size() - 1);
     }
     
