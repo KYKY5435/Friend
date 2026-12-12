@@ -279,3 +279,7 @@ void brain(tinystl::string input) {
     
     
 }
+
+const uint16_t *index_string(tinystl::string input) {
+const char *string = input.c_str();
+}
