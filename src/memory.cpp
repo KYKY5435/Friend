@@ -121,7 +121,7 @@ kitten
 
 enum class Relative : uint8_t {
 none=0,
-friend_,
+Freiend, //note not friend
 bestie,
 bff,
 brother,
@@ -268,18 +268,30 @@ void delete_memory() {
 void brain(tinystl::string input) {
     /*
     want to do:
-    1. commands 
-    2. jokes
-    3. riddles
+    1. memory stuff
+    2. jokes/riddles
     4. favorite stuff
     5. pull from appvars (FDOUT)
     6. dictionary if nothing else 
     */
     input = trim(input);
-    
-    
+    if (find_text(input,["favorite", "like"],2)){
+        
+    }
+    //
 }
 
-const uint16_t *index_string(tinystl::string input) {
-const char *string = input.c_str();
+const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size) {
+    if (!find_array) {
+        return nullptr;
+    }
+    for (size_t indexat = 0; indexat<size; indexat++) {
+        const char *str = find_array[indexat];
+        if (!str) continue;
+        const char *found = strstr(input.c_str(), str);
+        if (found) {
+return found;
+        } 
+    }
+    return nullptr;
 }
