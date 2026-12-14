@@ -295,3 +295,43 @@ return found;
     }
     return nullptr;
 }
+
+//stopWords, size_t stopCount
+// from appvar
+//isStopWord
+// is in appvar.h/
+//ADD isStopWord
+tinystl::string topicOf(const tinystl::string& input) {
+    tinystl::string best;
+    const char* str = input.c_str();
+    size_t len = input.size();
+    
+    size_t i = 0;
+    while (i < len) {
+    //skip start non alphabets
+//for w in s:gmatch("%a+") do
+        while (i < len && !isalpha((unsigned char)str[i])) {
+            i++;
+        }
+    //end of word
+        size_t start = i;
+        while (i < len && isalpha((unsigned char)str[i])) {
+            i++;
+        }
+        
+        size_t wordLen = i - start;
+//      if not best or #w >= #best then best = w end
+//revrtsed so thay skip malloc
+        if (wordLen >= 4 && wordLen >= best.size()) {
+            tinystl::string candidate(str + start, wordLen);
+            //if #w >= 4 (aboveh and not P.STOP[w] then
+            if (!isStopWord(candidate.c_str()) {
+                best = candidate;
+            }
+        }
+    }
+    
+    return best; //empty if no topic
+}
+
+}
