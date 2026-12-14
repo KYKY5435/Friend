@@ -207,3 +207,6 @@ tinystl::string to_lowercase(const char *str)
     }
     return result;
 }
+
+bool isStopWord(tinystl::string &input) {
+}
