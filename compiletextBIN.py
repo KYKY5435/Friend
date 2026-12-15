@@ -1716,11 +1716,19 @@ with open("FDDICT.bin", "wb") as f:
 
 
 
-
+def export_POOL():
+        POOLS.setdefault("POOLS", {})
+        global POOLS
+        for key,value in POOLS:
+                arr = list(value)
+                index = key.replace(" ", "_").replace("-", "_")+"_"
+                words["POOLS"].setdefault(index, []).extend(arr)
 
 POOLS = {}
 def add_POOL(name,arr):
         POOLS.setdefault(name, []).extend(list(arr))
+        
+"""
 add_POOL("POOL_COMPLIMENT",
         {
          "you have great taste in sprites.", "you're really thoughtful, {n}.", "your curiosity is awesome.",
@@ -1812,7 +1820,7 @@ add_POOL("CLOSE",{
  "i'm glad you told me.", "blink blink.", "what else is new?", "let's hear it!",
 })
 
-
+"""
 
 add_POOL("STOP", 
         set("""the and for are but not you your yours with that this what when
@@ -1823,6 +1831,7 @@ must does did doing done also like want need know tell please make made get got
 let say said see look going gonna wanna lets thing things really maybe""".split())
 )
 
+"""
 # ;93/ lol
 # doesn't do anything
 def countTotal():
@@ -1833,5 +1842,5 @@ def countTotal():
   gen = len(P.OPEN) * (len(P.MID_T) + len(P.MID_Q) + len(P.MID_N)) * len(P.CLOSE)
   # #P.OPEN * #P.MID_T * #P.CLOSE + #P.OPEN * #P.MID_Q * #P.CLOSE + #P.OPEN * #P.MID_N * #P.CLOSE
   return [n, gen, n + gen]
-
+"""
 
