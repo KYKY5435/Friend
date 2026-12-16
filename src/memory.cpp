@@ -29,7 +29,7 @@ const uint16_t opening_punct[] = {
     '(',
 };
 
-//from appvars
+// from appvars
 typedef struct
 {
     const uint8_t *base;
@@ -41,213 +41,234 @@ typedef struct
 const uint16_t *D = {};
 bool restored = false, booted = false;
 
-struct Date {
-uint8_t day = 0;
-uint8_t month = 0;
-uint8_t year = 0;
+struct Date
+{
+    uint8_t day = 0;
+    uint8_t month = 0;
+    uint8_t year = 0;
 };
 
-struct Mood {
-    uint8_t sad = 128; //negative
-    uint8_t happy = 128;  //positivr
-    uint8_t meh = 128; //middle
+struct Mood
+{
+    uint8_t sad = 128;   // negative
+    uint8_t happy = 128; // positivr
+    uint8_t meh = 128;   // middle
 };
 
-//can be used for dates?? or if they like??
-enum class Event : uint8_t { 
-none = 0,
-test,
-exam,
-quiz,
-game,
-match,
-interview,
-presentation,
-recital,
-appointment,
-party,
-trip,
-meeting,
-deadline,
-practice,
-concert,
-performance,
-competition,
-tournament,
-finals,
-essay,
-project
+// can be used for dates?? or if they like??
+enum class Event : uint8_t
+{
+    none = 0,
+    test,
+    exam,
+    quiz,
+    game,
+    match,
+    interview,
+    presentation,
+    recital,
+    appointment,
+    party,
+    trip,
+    meeting,
+    deadline,
+    practice,
+    concert,
+    performance,
+    competition,
+    tournament,
+    finals,
+    essay,
+    project
 };
 
-enum class Job : uint8_t  {
-none = 0,
-student,
-teacher,
-nurse,
-gamer,
-artist,
-developer,
-programmer,
-engineer,
-designer,
-writer,
-musician,
-chef,
-doctor,
-driver,
-barista,
-cashier
+enum class Job : uint8_t
+{
+    none = 0,
+    student,
+    teacher,
+    nurse,
+    gamer,
+    artist,
+    developer,
+    programmer,
+    engineer,
+    designer,
+    writer,
+    musician,
+    chef,
+    doctor,
+    driver,
+    barista,
+    cashier
 };
 
-enum class Pet : uint8_t {
-none=0,
-dog,
-cat,
-fish,
-bird,
-hamster,
-rabbit,
-bunny,
-turtle,
-snake,
-lizard,
-parrot,
-horse,
-frog,
-gerbil,
-ferret,
-puppy,
-kitten
+enum class Pet : uint8_t
+{
+    none = 0,
+    dog,
+    cat,
+    fish,
+    bird,
+    hamster,
+    rabbit,
+    bunny,
+    turtle,
+    snake,
+    lizard,
+    parrot,
+    horse,
+    frog,
+    gerbil,
+    ferret,
+    puppy,
+    kitten
 };
 
-enum class Relative : uint8_t {
-none=0,
-Freiend, //note not friend
-bestie,
-bff,
-brother,
-sister,
-mom,
-dad,
-mother,
-father,
-girlfriend,
-boyfriend,
-partner,
-crush,
-cousin,
-teacher,
-grandma,
-grandpa,
-roommate,
-wife,
-husband
+enum class Relative : uint8_t
+{
+    none = 0,
+    Freiend, // note not friend
+    bestie,
+    bff,
+    brother,
+    sister,
+    mom,
+    dad,
+    mother,
+    father,
+    girlfriend,
+    boyfriend,
+    partner,
+    crush,
+    cousin,
+    teacher,
+    grandma,
+    grandpa,
+    roommate,
+    wife,
+    husband
 };
 
-struct Future_Event {
-Event event;
-Date date;
+struct Future_Event
+{
+    Event event;
+    Date date;
 };
 
-struct Pets {
-Pet favorite;
-uint24_t amount = 0;
-//uint24_t amount_dead = 0; 
-tinystl::string favorite_name;
+struct Pets
+{
+    Pet favorite;
+    uint24_t amount = 0;
+    // uint24_t amount_dead = 0;
+    tinystl::string favorite_name;
 };
 
-struct Relatives {
-Relative favorite;
-tinystl::string favorite_name=0;
-uint8_t amount =0;
+struct Relatives
+{
+    Relative favorite;
+    tinystl::string favorite_name = 0;
+    uint8_t amount = 0;
 };
 
-struct Has {
-Job job;
-Event event;
-Future_Event future_event;
-Mood mood; 
-Pets pets;
-Relatives relative;
+struct Has
+{
+    Job job;
+    Event event;
+    Future_Event future_event;
+    Mood mood;
+    Pets pets;
+    Relatives relative;
 };
 
+struct Chat
+{
+    tinystl::string last_input;
+    tinystl::string last_output;
+    tinystl::string this_input;
+    tinystl::string this_output;
 
-struct Chat {
-tinystl::string last_input;
-tinystl::string last_output;
-tinystl::string this_input;
-tinystl::string this_output;
+    uint8_t age = 0;
 
-uint8_t age = 0;
+    tinystl::string last_topic;
+    tinystl::string topic;
 
-tinystl::string last_topic;
-tinystl::string topic;
-
-Has has;
-/*
-    void *hist;
-    void *topics;
-    int turn, soft, rep;
-    void *cb;
-    void *expect;
-    const char *lastBot, *lastUser, *lastS;
-    void *lastRule;
-    const char *topicName, *topicWord;
-    void *riddle;
-    int tries;
-    void *petkind;
-    void *rdeck;
-    void *x, *m, *focus, *redo, *intent;
-    long t0;
-*/
+    Has has;
+    /*
+        void *hist;
+        void *topics;
+        int turn, soft, rep;
+        void *cb;
+        void *expect;
+        const char *lastBot, *lastUser, *lastS;
+        void *lastRule;
+        const char *topicName, *topicWord;
+        void *riddle;
+        int tries;
+        void *petkind;
+        void *rdeck;
+        void *x, *m, *focus, *redo, *intent;
+        long t0;
+    */
 };
 
 Chat C;
 
-//functions
+// functions
 const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size);
+const char *find_text_single(const tinystl::string &input, const char *find);
 
-//hooks filled in by the knowledge module
- const char *EXT = {}, *KBX = {};
+// hooks filled in by the knowledge module
+const char *EXT = {}, *KBX = {};
 
-bool isalnum(unsigned char c) {
+bool isalnum(unsigned char c)
+{
     return (c >= '0' && c <= '9') ||
            (c >= 'A' && c <= 'Z') ||
            (c >= 'a' && c <= 'z');
 }
 
-//remove "white space"
-tinystl::string trim(const tinystl::string& s) {
-    const char* str = s.c_str();
+// remove "white space"
+tinystl::string trim(const tinystl::string &s)
+{
+    const char *str = s.c_str();
     size_t len = s.size();
-    
+
     size_t start = 0;
-    while (start < len && str[start]==' ') {
+    while (start < len && str[start] == ' ')
+    {
         start++;
     }
-    
+
     size_t end = len;
-    while (end > start && str[end-1]==' ') {
+    while (end > start && str[end - 1] == ' ')
+    {
         end--;
     }
-    
+
     return tinystl::string(str + start, end - start);
 }
 
-tinystl::string trim_big(const tinystl::string& s) {
-    const char* str = s.c_str();
+tinystl::string trim_big(const tinystl::string &s)
+{
+    const char *str = s.c_str();
     size_t start = 0;
     size_t end = s.size();
 
-    while (start < end && (unsigned char)str[start]==' ') {
+    while (start < end && (unsigned char)str[start] == ' ')
+    {
         start++;
     }
 
-    while (end > start) {
+    while (end > start)
+    {
         unsigned char c = (unsigned char)(str[end - 1]);
-        if (c == ' ' || c == '.' || c == '!' || c == '?' || c == ',') {
+        if (c == ' ' || c == '.' || c == '!' || c == '?' || c == ',')
+        {
             end--;
-        } else {
+        }
+        else
+        {
             break;
         }
     }
@@ -255,9 +276,11 @@ tinystl::string trim_big(const tinystl::string& s) {
     tinystl::string out;
     out.reserve(end - start);
 
-    for (size_t i = start; i < end; ++i) {
+    for (size_t i = start; i < end; ++i)
+    {
         unsigned char c = (unsigned char)str[i];
-        if (c == '\'') {
+        if (c == '\'')
+        {
             continue;
         }
         char lower_c = (char)tolower(c);
@@ -267,117 +290,177 @@ tinystl::string trim_big(const tinystl::string& s) {
     return out;
 }
 
-tinystl::string slug(const tinystl::string& s) {
+tinystl::string slug(const tinystl::string &s)
+{
     tinystl::string out;
     out.reserve(s.size());
-    
-    const char* str = s.c_str();
-    bool prev_underscore = true; //skip leading _
-    
-    for (size_t i = 0; i < s.size(); ++i) {
+
+    const char *str = s.c_str();
+    bool prev_underscore = true; // skip leading _
+
+    for (size_t i = 0; i < s.size(); ++i)
+    {
         unsigned char c = static_cast<unsigned char>(str[i]);
-        if (isalnum(c)) {
+        if (isalnum(c))
+        {
             char lower_c = (char)(tolower(c));
-            out.append(&lower_c, &lower_c+1);
+            out.append(&lower_c, &lower_c + 1);
             prev_underscore = false;
-        } else if (!prev_underscore) {
+        }
+        else if (!prev_underscore)
+        {
             out.append("_", &"_"[1]);
             prev_underscore = true;
         }
     }
-    
-    //remove trailing underscore if one was added
-    if (out.size() && out.c_str()[out.size() - 1] == '_') {
+
+    // remove trailing underscore if one was added
+    if (out.size() && out.c_str()[out.size() - 1] == '_')
+    {
         return tinystl::string(out.c_str(), out.size() - 1);
     }
-    
+
     return out;
 }
 
-void memory() {
+void memory()
+{
 }
 
-void add_memory() {
+void add_memory()
+{
 }
 
-void delete_memory() {
+void delete_memory()
+{
 }
 
-void brain(tinystl::string input) {
+void brain(tinystl::string input)
+{
     /*
     want to do:
     1. memory stuff
     2. jokes/riddles
     4. favorite stuff
     5. pull from appvars (FDOUT)
-    6. dictionary if nothing else 
+    6. dictionary if nothing else
     */
     input = trim(input);
     tinystl::string topic = topicOf(input);
-    const char* favorite[] = {"favorite", "like"};
-    if (find_text(input,favorite,2)){
-        
+    const char *favorite[] = {"favorite", "like"};
+    if (find_text(input, favorite, 2))
+    {
     }
     //
 }
 
-const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size) {
-    if (!find_array) {
+const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size)
+{
+    if (!find_array)
+    {
         return nullptr;
     }
-    for (size_t indexat = 0; indexat<size; indexat++) {
+    for (size_t indexat = 0; indexat < size; indexat++)
+    {
         const char *str = find_array[indexat];
-        if (!str) continue;
+        if (!str)
+            continue;
         const char *found = strstr(input.c_str(), str);
-        if (found) {
-return found;
-        } 
+        if (found)
+        {
+            return found;
+        }
     }
     return nullptr;
 }
 
-//stopWords, size_t stopCount
-// from appvar
-//isStopWord
-// is in appvar.h/
-//ADD isStopWord
-tinystl::string topicOf(const tinystl::string& input) {
+const char *find_text_single(const tinystl::string &input, const char *find)
+{
+    if (!find)
+    {
+        return nullptr;
+    }
+
+    const char *found = strstr(input.c_str(), find);
+    if (found)
+    {
+        return found + strlen(find);
+    }
+    return nullptr;
+}
+
+// stopWords, size_t stopCount
+//  from appvar
+// isStopWord
+//  is in appvar.h/
+// ADD isStopWord
+tinystl::string topicOf(const tinystl::string &input)
+{
     tinystl::string best;
-    const char* str = input.c_str();
+    const char *str = input.c_str();
     size_t len = input.size();
-    
+
     size_t i = 0;
-    while (i < len) {
-    //skip start non alphabets
-//for w in s:gmatch("%a+") do
-        while (i < len && !isalpha((unsigned char)str[i])) {
+    while (i < len)
+    {
+        // skip start non alphabets
+        // for w in s:gmatch("%a+") do
+        while (i < len && !isalpha((unsigned char)str[i]))
+        {
             i++;
         }
-    //end of word
+        // end of word
         size_t start = i;
-        while (i < len && isalpha((unsigned char)str[i])) {
+        while (i < len && isalpha((unsigned char)str[i]))
+        {
             i++;
         }
-        
+
         size_t wordLen = i - start;
-//      if not best or #w >= #best then best = w end
-//revrtsed so thay skip malloc
-        if (wordLen >= 4 && wordLen >= best.size()) {
+        //      if not best or #w >= #best then best = w end
+        // revrtsed so thay skip malloc
+        if (wordLen >= 4 && wordLen >= best.size())
+        {
             tinystl::string candidate(str + start, wordLen);
-            //if #w >= 4 (aboveh and not P.STOP[w] then
-            if (!(isStopWord(candidate))) {
+            // if #w >= 4 (aboveh and not P.STOP[w] then
+            if (!(isStopWord(candidate)))
+            {
                 best = candidate;
             }
         }
     }
-    
-    return best; //empty if no topic
+
+    return best; // empty if no topic
 }
 
-tinystl::string forgetWhat(tinystl::string topic){
-    bool w = false;
+tinystl::string forgetWhat(tinystl::string topic)
+{
+    const char *topic_c_str = topic.c_str();
+    const char *what = nullptr;
     {
-    const char* query[] = {"forget my", "forget "};
-    w = find_text(topic,query,2);
+        if (const char *m = find_text_single(topic, "forget my "); m == topic_c_str + strlen(m) && *m != '\0')
+        {
+            what = m;
+        }
+        else if (const char *m = find_text_single(topic, "forget "); m == topic_c_str + strlen(m) && *m != '\0')
+        {
+            what = m;
+        }
     }
+    if (!what)
+        return "";
+    {
+        if (const char *m = find_text_single(topic, "the "); m == topic_c_str + strlen(m) && *m != '\0')
+        {
+            what = m;
+        }
+        else if (const char *m = find_text_single(topic, "about "); m == topic_c_str + strlen(m) && *m != '\0')
+        {
+            what = m;
+        }
+    }
+
+    // what:find("everything") or what == "all" or what:find("memory") or what:find("memories") then
+    if (find_text_single(what, "everything") || strcmp(what, "all") == 0 || find_text_single(what, "memory") || find_text_single(what, "memories"))
+        return "@confirm@are you sure? that wipes everything i know about you. type yes to wipe it, or no to keep it.";
 }
