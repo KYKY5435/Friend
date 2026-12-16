@@ -216,6 +216,7 @@ bool isalnum(unsigned char c) {
            (c >= 'a' && c <= 'z');
 }
 
+//remove "white space"
 tinystl::string trim(const tinystl::string& s) {
     const char* str = s.c_str();
     size_t len = s.size();
@@ -231,6 +232,39 @@ tinystl::string trim(const tinystl::string& s) {
     }
     
     return tinystl::string(str + start, end - start);
+}
+
+tinystl::string trim_big(const tinystl::string& s) {
+    const char* str = s.c_str();
+    size_t start = 0;
+    size_t end = s.size();
+
+    while (start < end && (unsigned char)str[start]==' ') {
+        start++;
+    }
+
+    while (end > start) {
+        unsigned char c = (unsigned char)(str[end - 1]);
+        if (c == ' ' || c == '.' || c == '!' || c == '?' || c == ',') {
+            end--;
+        } else {
+            break;
+        }
+    }
+
+    tinystl::string out;
+    out.reserve(end - start);
+
+    for (size_t i = start; i < end; ++i) {
+        unsigned char c = (unsigned char)str[i];
+        if (c == '\'') {
+            continue;
+        }
+        char lower_c = (char)tolower(c);
+        out.append(&lower_c, &lower_c + 1);
+    }
+
+    return out;
 }
 
 tinystl::string slug(const tinystl::string& s) {
