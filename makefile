@@ -25,3 +25,4 @@ build_appvars: $(BINDIR)
 	convbin -i FDINPUT.bin  -o $(BINDIR)/FDINPUT.8xv  -j bin -k 8xv -n FDINPUT -r
 	convbin -i FDOUTPUT.bin -o $(BINDIR)/FDOUTPUT.8xv -j bin -k 8xv -n FDOUTPUT -r
 	convbin -i FDDICT.bin -o $(BINDIR)/FDDICT.8xv -j bin -k 8xv -n FDDICT -r
+	convbin -i FDPOOLS.bin -o $(BINDIR)/FDPOOLS.8xv -j bin -k 8xv -n FDPOOLS -r

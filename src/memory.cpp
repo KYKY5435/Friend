@@ -41,17 +41,17 @@ typedef struct
 const uint16_t *D = {};
 bool restored = false, booted = false;
 
-typedef struct {
+struct Date {
 uint8_t day = 0;
 uint8_t month = 0;
 uint8_t year = 0;
-} Date;
+};
 
-typedef struct {
+struct Mood {
     uint8_t sad = 128; //negative
     uint8_t happy = 128;  //positivr
     uint8_t meh = 128; //middle
-} Mood;
+};
 
 //can be used for dates?? or if they like??
 enum class Event : uint8_t { 
@@ -144,35 +144,35 @@ wife,
 husband
 };
 
-typedef struct {
+struct Future_Event {
 Event event;
 Date date;
-} Future_Event;
+};
 
-typedef struct {
+struct Pets {
 Pet favorite;
 uint24_t amount = 0;
 //uint24_t amount_dead = 0; 
 tinystl::string favorite_name;
-} Pets;
+};
 
-typedef struct {
+struct Relatives {
 Relative favorite;
 tinystl::string favorite_name=0;
 uint8_t amount =0;
-} Relatives;
+};
 
-typedef struct {
+struct Has {
 Job job;
 Event event;
 Future_Event future_event;
 Mood mood; 
 Pets pets;
 Relatives relative;
-} Has;
+};
 
 
-typedef struct {
+struct Chat {
 tinystl::string last_input;
 tinystl::string last_output;
 tinystl::string this_input;
@@ -200,9 +200,12 @@ Has has;
     void *x, *m, *focus, *redo, *intent;
     long t0;
 */
-} Chat;
+};
 
 Chat C;
+
+//functions
+const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size);
 
 //hooks filled in by the knowledge module
  const char *EXT = {}, *KBX = {};
@@ -327,7 +330,7 @@ tinystl::string topicOf(const tinystl::string& input) {
         if (wordLen >= 4 && wordLen >= best.size()) {
             tinystl::string candidate(str + start, wordLen);
             //if #w >= 4 (aboveh and not P.STOP[w] then
-            if (!isStopWord(candidate)) {
+            if (!(isStopWord(candidate))) {
                 best = candidate;
             }
         }

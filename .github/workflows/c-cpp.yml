@@ -51,5 +51,6 @@ jobs:
             ${{ github.workspace }}/FDINPUT.bin
             ${{ github.workspace }}/FDOUTPUT.bin
             ${{ github.workspace }}/FDDICT.bin
+            ${{ github.workspace }}/FDPOOLS.bin
             ${{ github.workspace }}/LICENSE
           # these files SHOULD *Technical*ly exist XD
