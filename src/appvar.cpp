@@ -72,7 +72,7 @@ bool appvar_check()
     table_load("FDINPUT", &input_table);
     table_load("FDOUTPUT", &output_table);
     table_load("FDDICT", &dict_table);
-    table_load("FDPOOLS", &dict_table);
+    table_load("FDPOOLS", &pools_table);
     ti_Close(input);
     ti_Close(output);
     ti_Close(dict);
