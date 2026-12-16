@@ -313,6 +313,7 @@ void brain(tinystl::string input) {
     6. dictionary if nothing else 
     */
     input = trim(input);
+    tinystl::string topic = topicOf(input);
     const char* favorite[] = {"favorite", "like"};
     if (find_text(input,favorite,2)){
         
@@ -371,4 +372,12 @@ tinystl::string topicOf(const tinystl::string& input) {
     }
     
     return best; //empty if no topic
+}
+
+tinystl::string forgetWhat(tinystl::string topic){
+    bool w = false;
+    {
+    const char* query[] = {"forget my", "forget "};
+    w = find_text(topic,query,2);
+    }
 }
