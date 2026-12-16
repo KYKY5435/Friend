@@ -11,6 +11,7 @@
 #include <stdbool.h>
 
 #include "appvar_lengths.h"
+#include "appvar.h"
 
 #include "basis/array.cpp"
 
@@ -275,7 +276,8 @@ void brain(tinystl::string input) {
     6. dictionary if nothing else 
     */
     input = trim(input);
-    if (find_text(input,["favorite", "like"],2)){
+    const char* favorite[] = {"favorite", "like"};
+    if (find_text(input,favorite,2)){
         
     }
     //
@@ -325,13 +327,11 @@ tinystl::string topicOf(const tinystl::string& input) {
         if (wordLen >= 4 && wordLen >= best.size()) {
             tinystl::string candidate(str + start, wordLen);
             //if #w >= 4 (aboveh and not P.STOP[w] then
-            if (!isStopWord(candidate.c_str()) {
+            if (!isStopWord(candidate)) {
                 best = candidate;
             }
         }
     }
     
     return best; //empty if no topic
-}
-
 }

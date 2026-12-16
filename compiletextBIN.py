@@ -1594,17 +1594,23 @@ enum class Sentences: uint8_t
 extern const uint16_t FDINPUT_pointer[];
 //index start of new topic in FDOUTPUT
 extern const uint16_t FDOUTPUT_pointer[];
+//index start of new topic in FDPOOLS
+extern const uint16_t FDPOOLS_pointer[];
 
 //count of topics in FDINPUT
 extern const uint16_t FDINPUT_count[];
 //count of topics in FDOUTPUT
 extern const uint16_t FDOUTPUT_count[];
+//count of topics in FDPOOLS
+extern const uint16_t FDPOOLS_count[];
 
 extern const size_t FDINPUT_pointer_len;
 extern const size_t FDOUTPUT_pointer_len;
+extern const size_t FDPOOLS_pointer_len;
 
 extern const size_t FDINPUT_count_len;
 extern const size_t FDOUTPUT_count_len;
+extern const size_t FDPOOLS_count_len;
 """)
 
 stringsDICT0data=[]
@@ -1638,77 +1644,84 @@ def file():
     prev_count = 0#-len(words["output"][list(words["output"])[0]])
     pack(words["output"],"FDOUTPUT.bin")
     print("--------------------")
-file()
-with open("src/appvar_lengths.cpp", "a") as f:
-    f.write(f"""/*\n
-""")
+    prev_key = 0
+    amount_count = 0
+    prev_count = 0#-len(words["output"][list(words["output"])[0]])
+    pack(words["POOLS"],"FDPOOLS.bin")
+    print("--------------------")
 
-print("dictionary #######")
-print(stringsDICT0arr)
-print(len(stringsDICT0arr))
-print(f"length of all dictionary strings combined: {test}")
-#print(localstringsDICT0arrpunc)
-print("###################")
-print("@@@@@@@@@@@@@@@@@@@")
-print("LONGEST WORD:")
-print(longest_word)
-print(len(longest_word))
-print("@@@@@@@@@@@@@@@@@@@")
+def pack_all():
+    file()
+    with open("src/appvar_lengths.cpp", "a") as f:
+        f.write(f"""/*\n
+    """)
 
-"""
-asdads=[]
-for idx, val in enumerate(stringsDICT0data):
-    if val % 256 == 0:
-        print("WARNING: THIS HAS \\0 IN IT !!!!!!!!!!!! (updated)")
-        print(f"AT THIS: {stringsDICT0arr[idx]}")
-        print(f"WITH VALUE: {val}")
-        print(f"AT INDEX: {stringsDICT0data[idx]}")
+    print("dictionary #######")
+    print(stringsDICT0arr)
+    print(len(stringsDICT0arr))
+    print(f"length of all dictionary strings combined: {test}")
+    #print(localstringsDICT0arrpunc)
+    print("###################")
+    print("@@@@@@@@@@@@@@@@@@@")
+    print("LONGEST WORD:")
+    print(longest_word)
+    print(len(longest_word))
+    print("@@@@@@@@@@@@@@@@@@@")
+
+    """
+    asdads=[]
+    for idx, val in enumerate(stringsDICT0data):
+        if val % 256 == 0:
+            print("WARNING: THIS HAS \\0 IN IT !!!!!!!!!!!! (updated)")
+            print(f"AT THIS: {stringsDICT0arr[idx]}")
+            print(f"WITH VALUE: {val}")
+            print(f"AT INDEX: {stringsDICT0data[idx]}")
+                    
+            for j in range(idx, len(stringsDICT0data)):
+                stringsDICT0data[j] += 1
                 
-        for j in range(idx, len(stringsDICT0data)):
-            stringsDICT0data[j] += 1
+            print(f"REPACKING!!!")
             
-        print(f"REPACKING!!!")
+            file()
+            print(len(stringsDICT0arr))
+            asdads.append(idx)
+
+            print("UPDATED VALUE: ")
+            print(f"AT THIS: {stringsDICT0arr[idx]}")
+            print(f"WITH VALUE: {val}")
+            print(f"AT INDEX: {stringsDICT0data[idx]}")
+    for idx in asdads:
+        stringsDICT0arr[idx-1] += "\0"
+    """     
+
+    for i in [',','.','!','?','(',')']:
+        d = (ord(i) + offset)
+        try:
+            e = stringsDICT0data.index(d)
+            print(f"WARNING: CHARACTER {i} IS AN INDEX!!!!!!!!!!!!")
+            print(f"SEE THIS: {stringsDICT0arr[e]}")
+            print(f"AT INDEX: {d}")
+        except ValueError:
+            pass
+
         
-        file()
-        print(len(stringsDICT0arr))
-        asdads.append(idx)
 
-        print("UPDATED VALUE: ")
-        print(f"AT THIS: {stringsDICT0arr[idx]}")
-        print(f"WITH VALUE: {val}")
-        print(f"AT INDEX: {stringsDICT0data[idx]}")
-for idx in asdads:
-    stringsDICT0arr[idx-1] += "\0"
-"""     
+    with open("src/appvar_lengths.cpp", "a") as f:
+        f.write(f"""*/
 
-for i in [',','.','!','?','(',')']:
-    d = (ord(i) + offset)
-    try:
-        e = stringsDICT0data.index(d)
-        print(f"WARNING: CHARACTER {i} IS AN INDEX!!!!!!!!!!!!")
-        print(f"SEE THIS: {stringsDICT0arr[e]}")
-        print(f"AT INDEX: {d}")
-    except ValueError:
-        pass
+    extern const size_t longest_word = {len(longest_word)};
+    """)
+    with open("src/appvar_lengths.h", "a") as f:
+        f.write(f"""
+    extern const size_t longest_word;
+    """)
 
-    
+    data=[]
+    for s in stringsDICT0arr:
+        data.append(s.encode("ascii") + b"\0") ##do items in char
 
-with open("src/appvar_lengths.cpp", "a") as f:
-    f.write(f"""*/
-
-extern const size_t longest_word = {len(longest_word)};
-""")
-with open("src/appvar_lengths.h", "a") as f:
-    f.write(f"""
-extern const size_t longest_word;
-""")
-
-data=[]
-for s in stringsDICT0arr:
-    data.append(s.encode("ascii") + b"\0") ##do items in char
-
-with open("FDDICT.bin", "wb") as f:
-    f.write(b"".join(data))
+    with open("FDDICT.bin", "wb") as f:
+        f.write(b"".join(data))
 
 
 
@@ -1717,9 +1730,9 @@ with open("FDDICT.bin", "wb") as f:
 
 
 def export_POOL():
-        POOLS.setdefault("POOLS", {})
-        global POOLS
-        for key,value in POOLS:
+        global POOLS, words
+        words.setdefault("POOLS", {})
+        for key,value in POOLS.items():
                 arr = list(value)
                 index = key.replace(" ", "_").replace("-", "_")+"_"
                 words["POOLS"].setdefault(index, []).extend(arr)
@@ -1844,3 +1857,7 @@ def countTotal():
   return [n, gen, n + gen]
 """
 
+export_POOL()
+
+
+pack_all()

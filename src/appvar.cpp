@@ -34,7 +34,7 @@ typedef struct
     uint16_t size;
 } table_t;
 
-static table_t input_table, output_table, dict_table /*note no count*/;
+static table_t input_table, output_table, dict_table, pools_table /*note no count*/;
 
 // define functions
 
@@ -59,20 +59,24 @@ bool appvar_check()
     uint8_t input = ti_Open("FDINPUT", "r");
     uint8_t output = ti_Open("FDOUTPUT", "r");
     uint8_t dict = ti_Open("FDDICT", "r");
-    if (input == 0 || output == 0 || dict == 0)
+    uint8_t pools = ti_Open("FDPOOLS", "r");
+    if (input == 0 || output == 0 || dict == 0 || pools == 0)
     {
         ti_Close(input);
         ti_Close(output);
         ti_Close(dict);
+        ti_Close(pools);
         return true;
     }
     // init
     table_load("FDINPUT", &input_table);
     table_load("FDOUTPUT", &output_table);
     table_load("FDDICT", &dict_table);
+    table_load("FDPOOLS", &dict_table);
     ti_Close(input);
     ti_Close(output);
     ti_Close(dict);
+    ti_Close(pools);
     return false;
 }
 
@@ -209,4 +213,11 @@ tinystl::string to_lowercase(const char *str)
 }
 
 bool isStopWord(tinystl::string &input) {
+    //already lowercase //tinystl::string buffer = to_lowercase(input.c_str());
+    for (uint16_t i = 0; i < pools_table.count; i++)
+    {
+        if (i < FDPOOLS_count[0] && (input.c_str(), table_get(&pools_table, i).c_str()) == 0)
+            return true;
+    }
+    return false;
 }
