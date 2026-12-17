@@ -232,6 +232,8 @@ static Chat C;
 // functions
 const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size);
 const char *find_text_single(const tinystl::string &input, const char *find);
+tinystl::string topicOf(const tinystl::string &input);
+tinystl::string forgetWhat(tinystl::string topic);
 
 // hooks filled in by the knowledge module
 const char *EXT = {}, *KBX = {};
@@ -350,7 +352,7 @@ void delete_memory()
 {
 }
 
-void brain(tinystl::string input)
+tinystl::string brain(tinystl::string input)
 {
     /*
     want to do:
@@ -360,12 +362,12 @@ void brain(tinystl::string input)
     5. pull from appvars (FDOUT)
     6. dictionary if nothing else
     */
-    input = trim(input);
+   dbg_printf("input %s", input.c_str());
+    input = trim_big(input);
+    dbg_printf("input %s", input.c_str());
     tinystl::string topic = topicOf(input);
     const char *favorite[] = {"favorite", "like"};
-    if (find_text(input, favorite, 2))
-    {
-    }
+    return forgetWhat(input);
     //
 }
 
@@ -453,11 +455,11 @@ tinystl::string forgetWhat(tinystl::string topic)
     const char *topic_c_str = topic.c_str();
     const char *what = nullptr;
     {
-        if (const char *m = find_text_single(topic, "forget my "); m == topic_c_str + strlen(m) && *m != '\0')
+        if (const char *m = find_text_single(topic, "forget my "); m == topic_c_str + 10 && *m != '\0')
         {
             what = m;
         }
-        else if (const char *m = find_text_single(topic, "forget "); m == topic_c_str + strlen(m) && *m != '\0')
+        else if (const char *m = find_text_single(topic, "forget "); m == topic_c_str + 7 && *m != '\0')
         {
             what = m;
         }
@@ -499,19 +501,19 @@ tinystl::string forgetWhat(tinystl::string topic)
     }
     if (find_text_single(what, "hate") || find_text_single(what, "dislike")) {
         C.has.dislikes = {};
-        return "okay, i forgot what you dislike."
+        return "okay, i forgot what you dislike.";
     }
     if (find_text_single(what, "pet")) {
         C.has.pets = {};
         return "forgotten. i don't know about your pets anymore.";
     }
 {
-const char *filter = {
+const char *filter[] = {
 "friend",
 "people",
 "family",
     };
-    if (find_text(what, filter)) {
+    if (find_text(what, filter, 3)) {
         C.has.relative = {};
         return "okay, i forgot the people you told me about.";
     }
@@ -524,24 +526,24 @@ const char *filter = {
     }
 
 {
-const char *filter = {
+const char *filter[] = {
 "city",
 "home",
 "live",
 "location"
     };
-    if (find_text(what, filter)) {
+    if (find_text(what, filter, 4)) {
         C.has.location = {};
         return "forgotten. i don't know where you live.";
     }
 }
 {
-const char *filter = {
+const char *filter[] = {
 "work",
 "school",
 "job",
     };
-    if (find_text(what, filter)) {
+    if (find_text(what, filter, 3)) {
         C.has.job = {};
         return "forgotten. i don't know what you do.";
     }
@@ -549,11 +551,11 @@ const char *filter = {
 //what:find("mood") or what:find("feeling")
     
 {
-const char *filter = {
+const char *filter[] = {
 "mood",
 "feeling",
     };
-    if (find_text(what, filter)) {
+    if (find_text(what, filter, 2)) {
         C.has.mood = {};
         return "okay, i forgot how you were feeling.";
     }
@@ -563,4 +565,6 @@ const char *filter = {
         C.has.favorites = {};
         return "forgotten. i don't have your birthday anymore.";
     }
+
+    return "";
 }

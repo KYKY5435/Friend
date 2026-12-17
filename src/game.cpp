@@ -15,6 +15,8 @@
 #include "random.h"
 #include "appvar_lengths.h"
 
+#include "memory.h"
+
 static const char map[] = {
     [sk_Clear] = '\e',
     [sk_Del] = '\b',
@@ -100,7 +102,7 @@ void chat()
         {
             break;
         }
-        tinystl::string output = (get_reply(input.c_str()));
+        tinystl::string output = brain(input);// (get_reply(input.c_str()));
         dbg_printf("input %s", input.c_str());
         dbg_printf("output %s", output.c_str());
         drawOutput(output);
