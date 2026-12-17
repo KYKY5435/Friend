@@ -150,6 +150,8 @@ enum class Relative : uint8_t
     husband
 };
 
+#define Name tinystl::string
+
 struct Future_Event
 {
     Event event;
@@ -161,14 +163,19 @@ struct Pets
     Pet favorite;
     uint24_t amount = 0;
     // uint24_t amount_dead = 0;
-    tinystl::string favorite_name;
+    Name favorite_name = "";
 };
 
 struct Relatives
 {
     Relative favorite;
-    tinystl::string favorite_name = 0;
+    Name favorite_name = "";
     uint8_t amount = 0;
+};
+
+struct Opinion 
+{
+Name name = "";
 };
 
 struct Has
@@ -179,6 +186,8 @@ struct Has
     Mood mood;
     Pets pets;
     Relatives relative;
+    Opinion likes;
+    Opinion dislikes;
 };
 
 struct Chat
@@ -191,9 +200,12 @@ struct Chat
     uint8_t age = 0;
 
     tinystl::string last_topic;
-    tinystl::string topic;
+    tinystl::string this_topic;
 
     Has has;
+
+    Name palname = "";
+    Name username = "";
     /*
         void *hist;
         void *topics;
@@ -212,7 +224,7 @@ struct Chat
     */
 };
 
-Chat C;
+static Chat C;
 
 // functions
 const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size);
@@ -459,8 +471,36 @@ tinystl::string forgetWhat(tinystl::string topic)
             what = m;
         }
     }
+    
+//should return pointers later
 
     // what:find("everything") or what == "all" or what:find("memory") or what:find("memories") then
     if (find_text_single(what, "everything") || strcmp(what, "all") == 0 || find_text_single(what, "memory") || find_text_single(what, "memories"))
         return "@confirm@are you sure? that wipes everything i know about you. type yes to wipe it, or no to keep it.";
+    //if what:find("name") and what:find("your")
+    if (find_text_single(what, "name") && find_text_single(what, "your")) {
+        Chat.palname = "";
+        return "okay, i'm just Companion again.";
+    }
+    if (find_text_single(what, "name")) {
+        Chat.username = "";
+        return "poof. i forgot your name. you can tell me again whenever.";
+    }
+    if (find_text_single(what, "age") || find_text_single(what, "old")) {
+        Chat.age = 0;
+        return "forgotten. i don't know how old you are anymore.";
+    }
+    if (find_text_single(what, "like")) {
+        Chat.has.likes = {};
+        return "okay, i forgot what you like.";
+    }
+    if (find_text_single(what, "hate") || find_text_single(what, "dislike")) {
+        Chat.has.dislikes = {};
+        return "okay, i forgot what you dislike."
+    }
+    if (find_text_single(what, "pet")) {
+        Chat.has.pets = {};
+        return "forgotten. i don't know about your pets anymore."
+    }
+    
 }
