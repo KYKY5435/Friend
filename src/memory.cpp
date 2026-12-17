@@ -188,6 +188,9 @@ struct Has
     Relatives relative;
     Opinion likes;
     Opinion dislikes;
+    Opinion favorites;
+    Name location = "";
+    Date birthday;
 };
 
 struct Chat
@@ -479,28 +482,85 @@ tinystl::string forgetWhat(tinystl::string topic)
         return "@confirm@are you sure? that wipes everything i know about you. type yes to wipe it, or no to keep it.";
     //if what:find("name") and what:find("your")
     if (find_text_single(what, "name") && find_text_single(what, "your")) {
-        Chat.palname = "";
+        C.palname = "";
         return "okay, i'm just Companion again.";
     }
     if (find_text_single(what, "name")) {
-        Chat.username = "";
+        C.username = "";
         return "poof. i forgot your name. you can tell me again whenever.";
     }
     if (find_text_single(what, "age") || find_text_single(what, "old")) {
-        Chat.age = 0;
+        C.age = 0;
         return "forgotten. i don't know how old you are anymore.";
     }
     if (find_text_single(what, "like")) {
-        Chat.has.likes = {};
+        C.has.likes = {};
         return "okay, i forgot what you like.";
     }
     if (find_text_single(what, "hate") || find_text_single(what, "dislike")) {
-        Chat.has.dislikes = {};
+        C.has.dislikes = {};
         return "okay, i forgot what you dislike."
     }
     if (find_text_single(what, "pet")) {
-        Chat.has.pets = {};
-        return "forgotten. i don't know about your pets anymore."
+        C.has.pets = {};
+        return "forgotten. i don't know about your pets anymore.";
     }
+{
+const char *filter = {
+"friend",
+"people",
+"family",
+    };
+    if (find_text(what, filter)) {
+        C.has.relative = {};
+        return "okay, i forgot the people you told me about.";
+    }
+}
+
+    //("favorite") no british people
+    if (find_text_single(what, "favorite")) {
+        C.has.favorites = {};
+        return "gone. i forgot your favorites.";
+    }
+
+{
+const char *filter = {
+"city",
+"home",
+"live",
+"location"
+    };
+    if (find_text(what, filter)) {
+        C.has.location = {};
+        return "forgotten. i don't know where you live.";
+    }
+}
+{
+const char *filter = {
+"work",
+"school",
+"job",
+    };
+    if (find_text(what, filter)) {
+        C.has.job = {};
+        return "forgotten. i don't know what you do.";
+    }
+}
+//what:find("mood") or what:find("feeling")
     
+{
+const char *filter = {
+"mood",
+"feeling",
+    };
+    if (find_text(what, filter)) {
+        C.has.mood = {};
+        return "okay, i forgot how you were feeling.";
+    }
+}
+
+    if (find_text_single(what, "birthday")) {
+        C.has.favorites = {};
+        return "forgotten. i don't have your birthday anymore.";
+    }
 }
