@@ -38,7 +38,7 @@ typedef struct
 } table_t;
 
 //-- memory pointers to memeory
-const uint16_t *D = {};
+//not needee? const uint16_t *D = {};
 bool restored = false, booted = false;
 
 struct Date
