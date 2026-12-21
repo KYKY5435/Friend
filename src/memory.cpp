@@ -16,6 +16,7 @@
 #include "basis/array.cpp"
 
 #include "TINYSTL/string.h"
+#include "TINYSTL/unordered_set.h"
 
 const uint16_t closing_punct[] = {
     '!',
@@ -152,6 +153,16 @@ enum class Relative : uint8_t
 
 #define Name tinystl::string
 
+struct Played
+{
+    Name name;
+};
+
+struct Notes
+{
+    
+};
+
 struct Future_Event
 {
     Event event;
@@ -191,19 +202,23 @@ struct Has
     Opinion favorites;
     Name location = "";
     Date birthday;
+    Played played;
+    Played watched;
+    Played playing;
+    Played watching; 
 };
 
 struct Chat
 {
     tinystl::string last_input;
     tinystl::string last_output;
-    tinystl::string this_input;
-    tinystl::string this_output;
+    //tinystl::string this_input;
+    //tinystl::string this_output;
 
     uint8_t age = 0;
 
     tinystl::string last_topic;
-    tinystl::string this_topic;
+    //tinystl::string this_topic;
 
     Has has;
 
