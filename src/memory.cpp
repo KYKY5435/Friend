@@ -151,6 +151,19 @@ enum class Relative : uint8_t
     husband
 };
 
+enum class Memory_Types : uint8_t {
+notes,
+goals,
+reminders,
+words_def,
+moments,
+topics,
+learnt,
+taught_replies,
+Memory_Types_len
+}
+
+
 #define Name tinystl::string
 
 struct Played
@@ -204,7 +217,7 @@ struct Has
     Date birthday;
     Played played;
     Played watched;
-    Played whishlist;
+    Played wishlist;
 };
 
 struct Chat
@@ -224,7 +237,7 @@ struct Chat
     Name palname = "";
     Name username = "";
 
-    tinystl::unordered_set<tinystl::string> memory;
+    tinystl::unordered_set<tinystl::string> memory[Memory_Types::Memory_Types_len] = {};
     /*
         void *hist;
         void *topics;
