@@ -204,8 +204,7 @@ struct Has
     Date birthday;
     Played played;
     Played watched;
-    Played playing;
-    Played watching; 
+    Played whishlist;
 };
 
 struct Chat
@@ -224,6 +223,8 @@ struct Chat
 
     Name palname = "";
     Name username = "";
+
+    tinystl::unordered_set<tinystl::string> memory;
     /*
         void *hist;
         void *topics;
@@ -580,6 +581,23 @@ const char *filter[] = {
         C.has.favorites = {};
         return "forgotten. i don't have your birthday anymore.";
     }
+//note list goals
+{
+const char *filter[] = {
+"game",
+"show",
+"movie",
+"watch",
+"play",
+"wishlist",
+    };
+    if (find_text(what, filter, 2)) {
+        C.has.played = {};
+        C.has.watched = {}; 
+        C.has.wishlist = {};
+        return "okay, i forgot how you were feeling.";
+    }
+}
 
     return "";
 }
