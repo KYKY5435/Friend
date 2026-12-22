@@ -161,7 +161,7 @@ topics,
 learnt,
 taught_replies,
 Memory_Types_len
-}
+};
 
 
 #define Name tinystl::string
