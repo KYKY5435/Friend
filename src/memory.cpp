@@ -153,6 +153,7 @@ enum class Relative : uint8_t
 
 enum class Memory_Types : uint8_t {
 notes,
+list,
 goals,
 reminders,
 words_def,
@@ -237,7 +238,7 @@ struct Chat
     Name palname = "";
     Name username = "";
 
-    tinystl::unordered_set<tinystl::string> memory[Memory_Types::Memory_Types_len] = {};
+    tinystl::unordered_set<tinystl::string> memory[(uint8_t)Memory_Types::Memory_Types_len] = {};
     /*
         void *hist;
         void *topics;
@@ -595,6 +596,30 @@ const char *filter[] = {
         return "forgotten. i don't have your birthday anymore.";
     }
 //note list goals
+//note
+if (find_text_single(what, "note")) {
+        C.memory[(uint8_t)Memory_Types::notes].clear();
+        return "okay, i tore up all your notes.";
+    }
+//list
+{
+const char *filter[] = {
+"list",
+"todo",
+"remainder",
+"task",
+    };
+    if (find_text(what, filter, 4)) {
+C.memory[(uint8_t)Memory_Types::list].clear();
+        return "your list is cleared.";
+    }
+}
+//goal
+if (find_text_single(what, "goal")) {
+        C.memory[(uint8_t)Memory_Types::goals].clear();
+        return "okay, i forgot your goals.";
+    }
+
 {
 const char *filter[] = {
 "game",
@@ -604,11 +629,11 @@ const char *filter[] = {
 "play",
 "wishlist",
     };
-    if (find_text(what, filter, 2)) {
+    if (find_text(what, filter, 6)) {
         C.has.played = {};
         C.has.watched = {}; 
         C.has.wishlist = {};
-        return "okay, i forgot how you were feeling.";
+        return "forgotten. i don't know what you play or watch anymore.";
     }
 }
 
