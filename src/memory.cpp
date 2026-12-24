@@ -649,13 +649,13 @@ const char *filter[] = {
     };
     if (find_text(what, filter, 3)) {
 C.memory[(uint8_t)Memory_Types::moments].clear();
-        return "okay, i forgot those moments."
+        return "okay, i forgot those moments.";
     }
 }
 //word
 if (find_text_single(what, "topic")) {
         C.memory[(uint8_t)Memory_Types::topics].clear();
-        return "okay, i forgot the words you taught me";
+        return "forgotten. i don't track what we talk about anymore.";
     }
 
 {
@@ -665,7 +665,7 @@ const char *filter[] = {
     };
     if (find_text(what, filter, 2)) {
 C.memory[(uint8_t)Memory_Types::learnt].clear();
-        return "okay, i wiped everything i learned from your messages. fresh brain!"
+        return "okay, i wiped everything i learned from your messages. fresh brain!";
     }
 }
 
@@ -676,7 +676,7 @@ const char *filter[] = {
     };
     if (find_text(what, filter, 2)) {
 C.memory[(uint8_t)Memory_Types::taught_replies].clear();
-        return "okay, i wiped everything i learned from your messages. fresh brain!"
+        return "forgotten all the replies you taught me.";
     }
 }
 
