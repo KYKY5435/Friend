@@ -636,6 +636,49 @@ const char *filter[] = {
         return "forgotten. i don't know what you play or watch anymore.";
     }
 }
+//word
+if (find_text_single(what, "word")) {
+        C.memory[(uint8_t)Memory_Types::words_def].clear();
+        return "okay, i forgot the words you taught me";
+    }
+{
+const char *filter[] = {
+"moment",
+"last time",
+"what i did",
+    };
+    if (find_text(what, filter, 3)) {
+C.memory[(uint8_t)Memory_Types::moments].clear();
+        return "okay, i forgot those moments."
+    }
+}
+//word
+if (find_text_single(what, "topic")) {
+        C.memory[(uint8_t)Memory_Types::topics].clear();
+        return "okay, i forgot the words you taught me";
+    }
 
-    return "";
+{
+const char *filter[] = {
+"learnt",
+"learn",
+    };
+    if (find_text(what, filter, 2)) {
+C.memory[(uint8_t)Memory_Types::learnt].clear();
+        return "okay, i wiped everything i learned from your messages. fresh brain!"
+    }
+}
+
+{
+const char *filter[] = {
+"taught",
+"teach",
+    };
+    if (find_text(what, filter, 2)) {
+C.memory[(uint8_t)Memory_Types::taught_replies].clear();
+        return "okay, i wiped everything i learned from your messages. fresh brain!"
+    }
+}
+
+    return  "hmm, i'm not sure what that is. try forget my name, forget my likes, forget my notes, or forget everything.";
 }
