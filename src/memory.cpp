@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <fileioc.h>
 #include <ctype.h>
+//#include <cctype>
 #include <sys/util.h>
 
 #include <stdbool.h>
@@ -265,9 +266,11 @@ const char *find_text(const tinystl::string &input, const char *const *find_arra
 const char *find_text_single(const tinystl::string &input, const char *find);
 tinystl::string topicOf(const tinystl::string &input);
 tinystl::string forgetWhat(tinystl::string topic);
+tinystl::string pick(const char *const *array, const size_t size);
 
 // hooks filled in by the knowledge module
-const char *EXT = {}, *KBX = {};
+//const char *EXT = {}, *KBX = {};
+//wont be used → in C
 
 bool isalnum(unsigned char c)
 {
@@ -371,6 +374,53 @@ tinystl::string slug(const tinystl::string &s)
     return out;
 }
 
+tinystl::string norm(const tinystl::string& s) {
+    tinystl::string out;
+    out.reserve(s.size() + 2);
+    
+    //helper
+    auto append_char = [&](char c) {
+        out.append(&c, &c + 1);
+    };
+    
+    // " " .. s
+    append_char(' ');
+    
+    //strips leading spaces
+    //gsub("^%s+", "")
+    bool last_was_space = true; 
+    
+    for (size_t i = 0; i < s.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        
+        if (c == '\'') {
+            //gsub("'", "")
+            continue;
+        } else if (std::isalnum(c)) {
+            //s:lower() and %w
+            append_char(static_cast<char>(tolower(c)));
+            last_was_space = false;
+        } else {
+            // anything after is either whitespace (%s) or punctuation ([^%w%s])
+            // → both become a single space (gsub("[^%w%s]", " "):gsub("%s+", " "))
+            if (!last_was_space) {
+                append_char(' ');
+                last_was_space = true;
+            }
+        }
+    }
+    
+    //" " .. s .. " "
+    if (!last_was_space || out.size() == 1) {
+        // String ended with a word; add the trailing padding space
+        // String was empty or contained only stripped characters: returns two spaces
+        append_char(' ');
+    }
+    // if out.size() > 1 and last_was_space is true, a trailing space was already added when removing whitespace, → no need for extra space
+    return out;
+}
+
+
 void memory()
 {
 }
@@ -395,19 +445,51 @@ tinystl::string brain(tinystl::string input)
     */
    dbg_printf("input %s", input.c_str());
     input = trim_big(input);
+    tinystl::string subject = ;
     dbg_printf("input %s", input.c_str());
     tinystl::string topic = topicOf(input);
+//forget
     if (tinystl::string m = forgetWhat(input); m.size()) {
         return m;
     }
 
-    //if (
+
+{
+if (find_text_single(input, "stop being")) {
+const char *filter[] = {
+"clingy",
+"possessive",
+"jealous",
+    };
+    if (find_text(input, filter, 3)) {
+        return pick({"okay okay, i'll dial it down. i just like you, that's all.", "got it. i'll chill. (still your biggest fan, though.)", "message received. less clingy. more cool. watch me."},3);
+    }
+}
+}
+
+{
+const char *filter[] = {
+"be more clingy",
+"be more possessive",
+"be clingier",
+    };
+    if (find_text(input, filter, 3)) {
+        return pick({"more clingy? you asked for it. :3", "okay! i'll be extra. you're mine. (joking. mostly.)"},2);
+    }
+}
+
+//recall
+
+if (tinystl::string m = recall(input); m.size()) {
+        return m;
+    }
+
 
     return "";
     //
 }
 
-tinystl::string pick (const char *const *array, const size_t size) {
+tinystl::string pick(const char *const *array, const size_t size) {
     size_t randSelect = randInt(0,size-1);
     return array[randSelect];
 }
@@ -451,7 +533,7 @@ const char *find_text_single(const tinystl::string &input, const char *find)
 //  from appvar
 // isStopWord
 //  is in appvar.h/
-// ADD isStopWord
+// ADD isStopWord :done:
 tinystl::string topicOf(const tinystl::string &input)
 {
     tinystl::string best;
