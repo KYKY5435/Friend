@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <fileioc.h>
 #include <ctype.h>
+#include <sys/util.h>
 
 #include <stdbool.h>
 
@@ -396,9 +397,19 @@ tinystl::string brain(tinystl::string input)
     input = trim_big(input);
     dbg_printf("input %s", input.c_str());
     tinystl::string topic = topicOf(input);
-    const char *favorite[] = {"favorite", "like"};
-    return forgetWhat(input);
+    if (tinystl::string m = forgetWhat(input); m.size()) {
+        return m;
+    }
+
+    //if (
+
+    return "";
     //
+}
+
+tinystl::string pick (const char *const *array, const size_t size) {
+    size_t randSelect = randInt(0,size-1);
+    return array[randSelect];
 }
 
 const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size)
