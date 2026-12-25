@@ -7,7 +7,6 @@
 #include <stdint.h>
 #include <fileioc.h>
 #include <ctype.h>
-//#include <cctype>
 #include <sys/util.h>
 
 #include <stdbool.h>
@@ -266,7 +265,7 @@ const char *find_text(const tinystl::string &input, const char *const *find_arra
 const char *find_text_single(const tinystl::string &input, const char *find);
 tinystl::string topicOf(const tinystl::string &input);
 tinystl::string forgetWhat(tinystl::string topic);
-tinystl::string pick(const char *const *array, const size_t size);
+tinystl::string pick(const char *const *option_array, const size_t size);
 
 // hooks filled in by the knowledge module
 //const char *EXT = {}, *KBX = {};
@@ -396,7 +395,7 @@ tinystl::string norm(const tinystl::string& s) {
         if (c == '\'') {
             //gsub("'", "")
             continue;
-        } else if (std::isalnum(c)) {
+        } else if (isalnum(c)) {
             //s:lower() and %w
             append_char(static_cast<char>(tolower(c)));
             last_was_space = false;
@@ -445,7 +444,7 @@ tinystl::string brain(tinystl::string input)
     */
    dbg_printf("input %s", input.c_str());
     input = trim_big(input);
-    tinystl::string subject = ;
+    //tinystl::string subject = ;
     dbg_printf("input %s", input.c_str());
     tinystl::string topic = topicOf(input);
 //forget
@@ -489,9 +488,9 @@ if (tinystl::string m = recall(input); m.size()) {
     //
 }
 
-tinystl::string pick(const char *const *array, const size_t size) {
+tinystl::string pick(const char *const *option_array, const size_t size) {
     size_t randSelect = randInt(0,size-1);
-    return array[randSelect];
+    return option_array[randSelect];
 }
 
 const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size)
