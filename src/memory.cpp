@@ -265,19 +265,19 @@ const char *find_text(const tinystl::string &input, const char *const *find_arra
 const char *find_text_single(const tinystl::string &input, const char *find);
 tinystl::string topicOf(const tinystl::string &input);
 tinystl::string forgetWhat(tinystl::string topic);
-tinystl::string pick(const char *const *option_array, const size_t size);
+tinystl::string pick(const char* option_array[], const size_t size);
 
 // hooks filled in by the knowledge module
 //const char *EXT = {}, *KBX = {};
 //wont be used → in C
-
+/*
 bool isalnum(unsigned char c)
 {
     return (c >= '0' && c <= '9') ||
            (c >= 'A' && c <= 'Z') ||
            (c >= 'a' && c <= 'z');
 }
-
+*/
 // remove "white space"
 tinystl::string trim(const tinystl::string &s)
 {
@@ -488,7 +488,7 @@ if (tinystl::string m = recall(input); m.size()) {
     //
 }
 
-tinystl::string pick(const char *const *option_array, const size_t size) {
+tinystl::string pick(const char* option_array[], const size_t size) {
     size_t randSelect = randInt(0,size-1);
     return option_array[randSelect];
 }
