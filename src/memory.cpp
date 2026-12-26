@@ -801,8 +801,7 @@ const char *filter[] = {
 "what do you know",
 "what do you remember",
 "tell me what you know",
-"what have i told you"
-"
+"what have i told you",
     };
     if (find_text(norm, filter, 4)) {
 
