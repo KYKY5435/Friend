@@ -166,7 +166,8 @@ Memory_Types_len
 };
 
 
-#define Name tinystl::string
+using Name = tinystl::string;
+using List = tinystl::unordered_set<tinystl::string>;
 
 struct Played
 {
@@ -264,8 +265,12 @@ static Chat C;
 const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size);
 const char *find_text_single(const tinystl::string &input, const char *find);
 tinystl::string topicOf(const tinystl::string &input);
+tinystl::string norm(const tinystl::string& s);
 tinystl::string forgetWhat(tinystl::string topic);
-tinystl::string pick(const char* option_array[], const size_t size);
+tinystl::string recall(tinystl::string topic, tinystl::string norm /*normalized data?*/);
+tinystl::string pick(const char *const *option_array, const size_t size);
+//return summary of memory (up to 7 memories returned)
+tinystl::string summary()
 
 // hooks filled in by the knowledge module
 //const char *EXT = {}, *KBX = {};
@@ -443,7 +448,11 @@ tinystl::string brain(tinystl::string input)
     6. dictionary if nothing else
     */
    dbg_printf("input %s", input.c_str());
+
+//set vars
     input = trim_big(input);
+    tinystl::string s = norm(input);
+
     //tinystl::string subject = ;
     dbg_printf("input %s", input.c_str());
     tinystl::string topic = topicOf(input);
@@ -461,7 +470,8 @@ const char *filter[] = {
 "jealous",
     };
     if (find_text(input, filter, 3)) {
-        return pick({"okay okay, i'll dial it down. i just like you, that's all.", "got it. i'll chill. (still your biggest fan, though.)", "message received. less clingy. more cool. watch me."},3);
+const char *options[] = {"okay okay, i'll dial it down. i just like you, that's all.", "got it. i'll chill. (still your biggest fan, though.)", "message received. less clingy. more cool. watch me."};
+        return pick(options,3);
     }
 }
 }
@@ -473,13 +483,14 @@ const char *filter[] = {
 "be clingier",
     };
     if (find_text(input, filter, 3)) {
-        return pick({"more clingy? you asked for it. :3", "okay! i'll be extra. you're mine. (joking. mostly.)"},2);
+const char *options[] = {"more clingy? you asked for it. :3", "okay! i'll be extra. you're mine. (joking. mostly.)"};
+        return pick(options,2);
     }
 }
 
 //recall
 
-if (tinystl::string m = recall(input); m.size()) {
+if (tinystl::string m = recall(input, s); m.size()) {
         return m;
     }
 
@@ -488,7 +499,7 @@ if (tinystl::string m = recall(input); m.size()) {
     //
 }
 
-tinystl::string pick(const char* option_array[], const size_t size) {
+tinystl::string pick(const char *const *option_array, const size_t size) {
     size_t randSelect = randInt(0,size-1);
     return option_array[randSelect];
 }
@@ -571,6 +582,12 @@ tinystl::string topicOf(const tinystl::string &input)
 
     return best; // empty if no topic
 }
+
+
+
+
+
+
 
 tinystl::string forgetWhat(tinystl::string topic)
 {
@@ -773,4 +790,29 @@ C.memory[(uint8_t)Memory_Types::taught_replies].clear();
 }
 
     return  "hmm, i'm not sure what that is. try forget my name, forget my likes, forget my notes, or forget everything.";
+}
+
+
+
+
+tinystl::string recall(tinystl::string topic, tinystl::string norm) {
+{
+const char *filter[] = {
+"what do you know",
+"what do you remember",
+"tell me what you know",
+"what have i told you"
+"
+    };
+    if (find_text(norm, filter, 4)) {
+
+        return "";
+    }
+}
+
+return "";
+}
+
+tinystl::string summary() {
+    
 }
