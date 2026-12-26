@@ -270,7 +270,7 @@ tinystl::string forgetWhat(tinystl::string topic);
 tinystl::string recall(tinystl::string topic, tinystl::string norm /*normalized data?*/);
 tinystl::string pick(const char *const *option_array, const size_t size);
 //return summary of memory (up to 7 memories returned)
-tinystl::string summary()
+tinystl::string summary();
 
 // hooks filled in by the knowledge module
 //const char *EXT = {}, *KBX = {};
@@ -395,7 +395,7 @@ tinystl::string norm(const tinystl::string& s) {
     bool last_was_space = true; 
     
     for (size_t i = 0; i < s.size(); ++i) {
-        unsigned char c = static_cast<unsigned char>(s[i]);
+        unsigned char c = static_cast<unsigned char>(s.c_str()[i]);
         
         if (c == '\'') {
             //gsub("'", "")
