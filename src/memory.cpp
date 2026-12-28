@@ -105,6 +105,26 @@ enum class Job : uint8_t
     cashier
 };
 
+constexpr char *Job_char = {
+    "",
+    "student",
+    "teacher",
+    "nurse",
+    "gamer",
+    "artist",
+    "developer",
+    "programmer",
+    "engineer",
+    "designer",
+    "writer",
+    "musician",
+    "chef",
+    "doctor",
+    "driver",
+    "barista",
+    "cashier"
+};
+
 enum class Pet : uint8_t
 {
     none = 0,
@@ -230,7 +250,7 @@ struct Chat
     //tinystl::string this_input;
     //tinystl::string this_output;
 
-    uint8_t age = 0;
+    tinystl::string age = "";
 
     tinystl::string last_topic;
     //tinystl::string this_topic;
@@ -814,13 +834,32 @@ return "";
 
 tinystl::string summary() {
     List p;
-    if (C.username.size()) {
+if (C.username.size()) {
 tinystl::string msg = "your name is ";
-msg.append(C.username.begin(), C.username.end());
-p.insert(mag);
-}/*
-    if D.age then p[#p + 1] = "you're " .. D.age end
-    if D.city then p[#p + 1] = "you're in " .. D.city end
+msg.append(C.username.c_str(), C.username.c_str() + C.username.size());
+p.insert(msg);
+}
+
+if (C.age.size()) {
+tinystl::string msg = "you're ";
+msg.append(C.age.c_str(), C.age.c_str() + C.age.size());
+p.insert(msg);
+}
+
+if (C.has.location.size()) {
+tinystl::string msg = "you're in ";
+msg.append(C.has.location.c_str(), C.has.location.c_str() + C.has.location.size());
+p.insert(msg);
+}
+
+if (C.has.location.size()) {
+tinystl::string msg = "you're a ";
+msg.append(C.has.location.c_str(), C.has.location.c_str() + C.has.location.size());
+p.insert(msg);
+}
+
+
+/*
     if D.job then p[#p + 1] = "you're " .. D.job end
     if D.bday then p[#p + 1] = "your birthday is " .. D.bday end*/
 return "";
