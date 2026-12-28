@@ -104,8 +104,7 @@ enum class Job : uint8_t
     barista,
     cashier
 };
-
-constexpr char *Job_char = {
+static constexpr char* Job_string[] = {
     "",
     "student",
     "teacher",
