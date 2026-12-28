@@ -816,7 +816,7 @@ tinystl::string summary() {
     List p;
     if (C.username.size()) {
 tinystl::string msg = "your name is ";
-msg += C.username;
+msg.append(C.username.begin(), C.username.end());
 p.insert(mag);
 }/*
     if D.age then p[#p + 1] = "you're " .. D.age end
