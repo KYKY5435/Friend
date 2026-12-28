@@ -240,7 +240,7 @@ struct Chat
     Name palname = "";
     Name username = "";
 
-    tinystl::unordered_set<tinystl::string> memory[(uint8_t)Memory_Types::Memory_Types_len] = {};
+    List memory[(uint8_t)Memory_Types::Memory_Types_len] = {};
     /*
         void *hist;
         void *topics;
@@ -813,5 +813,15 @@ return "";
 }
 
 tinystl::string summary() {
-    
+    List p;
+    if (C.username.size()) {
+tinystl::string msg = "your name is ";
+msg += C.username;
+p.insert(mag);
+}/*
+    if D.age then p[#p + 1] = "you're " .. D.age end
+    if D.city then p[#p + 1] = "you're in " .. D.city end
+    if D.job then p[#p + 1] = "you're " .. D.job end
+    if D.bday then p[#p + 1] = "your birthday is " .. D.bday end*/
+return "";
 }
