@@ -84,6 +84,31 @@ enum class Event : uint8_t
     project
 };
 
+static constexpr char* Event_string[] = {
+    "",
+    "test",
+    "exam",
+    "quiz",
+    "game",
+    "match",
+    "interview",
+    "presentation",
+    "recital",
+    "appointment",
+    "party",
+    "trip",
+    "meeting",
+    "deadline",
+    "practice",
+    "concert",
+    "performance",
+    "competition",
+    "tournament",
+    "finals",
+    "essay"'
+    "project"
+};
+
 enum class Job : uint8_t
 {
     none = 0,
@@ -146,10 +171,34 @@ enum class Pet : uint8_t
     kitten
 };
 
+
+static constexpr char* Pet_string[] = 
+{
+    "",
+    "dog",
+    "cat",
+    "fish",
+    "bird",
+    "hamster",
+    "rabbit",
+    "bunny",
+    "turtle",
+    "snake",
+    "lizard",
+    "parrot",
+    "horse",
+    "frog",
+    "gerbil",
+    "ferret",
+    "puppy",
+    "kitten"
+};
+
+
 enum class Relative : uint8_t
 {
     none = 0,
-    Freiend, // note not friend
+    Friend, // note not friend
     bestie,
     bff,
     brother,
@@ -169,6 +218,31 @@ enum class Relative : uint8_t
     roommate,
     wife,
     husband
+};
+
+static constexpr char* Relatives_string[] = 
+{
+    "",
+    "friend", // note IS friend
+    "bestie",
+    "bff",
+    "brother",
+    "sister",
+    "mom",
+    "dad",
+    "mother",
+    "father",
+    "girlfriend",
+    "boyfriend",
+    "partner",
+    "crush",
+    "cousin",
+    "teacher",
+    "grandma",
+    "grandpa",
+    "roommate",
+    "wife",
+    "husband"
 };
 
 enum class Memory_Types : uint8_t {
@@ -851,9 +925,10 @@ msg.append(C.has.location.c_str(), C.has.location.c_str() + C.has.location.size(
 p.insert(msg);
 }
 
-if (C.has.location.size()) {
+if ((uint8_t)C.has.job) {
 tinystl::string msg = "you're a ";
-msg.append(C.has.location.c_str(), C.has.location.c_str() + C.has.location.size());
+const char* msg2 = Job_string[(uint8_t)C.has.job];
+msg.append(msg2, msg2+strlen(msg2));
 p.insert(msg);
 }
 
