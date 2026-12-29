@@ -105,7 +105,7 @@ static constexpr char* Event_string[] = {
     "competition",
     "tournament",
     "finals",
-    "essay"'
+    "essay",
     "project"
 };
 
