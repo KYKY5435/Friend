@@ -80,31 +80,6 @@ enum class Event : uint8_t
     project
 };
 
-static constexpr const char* Event_string[] = {
-    "",
-    "test",
-    "exam",
-    "quiz",
-    "game",
-    "match",
-    "interview",
-    "presentation",
-    "recital",
-    "appointment",
-    "party",
-    "trip",
-    "meeting",
-    "deadline",
-    "practice",
-    "concert",
-    "performance",
-    "competition",
-    "tournament",
-    "finals",
-    "essay",
-    "project"
-};
-
 enum class Job : uint8_t
 {
     none = 0,
@@ -124,25 +99,6 @@ enum class Job : uint8_t
     driver,
     barista,
     cashier
-};
-static constexpr const char* Job_string[] = {
-    "",
-    "student",
-    "teacher",
-    "nurse",
-    "gamer",
-    "artist",
-    "developer",
-    "programmer",
-    "engineer",
-    "designer",
-    "writer",
-    "musician",
-    "chef",
-    "doctor",
-    "driver",
-    "barista",
-    "cashier"
 };
 
 enum class Pet : uint8_t
@@ -167,34 +123,10 @@ enum class Pet : uint8_t
     kitten
 };
 
-
-static constexpr const char* Pet_string[] = 
-{
-    "",
-    "dog",
-    "cat",
-    "fish",
-    "bird",
-    "hamster",
-    "rabbit",
-    "bunny",
-    "turtle",
-    "snake",
-    "lizard",
-    "parrot",
-    "horse",
-    "frog",
-    "gerbil",
-    "ferret",
-    "puppy",
-    "kitten"
-};
-
-
 enum class Relative : uint8_t
 {
     none = 0,
-    Friend, // note not friend
+    Freiend, // note not friend
     bestie,
     bff,
     brother,
@@ -214,31 +146,6 @@ enum class Relative : uint8_t
     roommate,
     wife,
     husband
-};
-
-static constexpr const char* Relatives_string[] = 
-{
-    "",
-    "friend", // note IS friend
-    "bestie",
-    "bff",
-    "brother",
-    "sister",
-    "mom",
-    "dad",
-    "mother",
-    "father",
-    "girlfriend",
-    "boyfriend",
-    "partner",
-    "crush",
-    "cousin",
-    "teacher",
-    "grandma",
-    "grandpa",
-    "roommate",
-    "wife",
-    "husband"
 };
 
 enum class Memory_Types : uint8_t {
@@ -319,7 +226,7 @@ struct Chat
     //tinystl::string this_input;
     //tinystl::string this_output;
 
-    tinystl::string age = "";
+    uint8_t age = 0;
 
     tinystl::string last_topic;
     //tinystl::string this_topic;
@@ -329,7 +236,7 @@ struct Chat
     Name palname = "";
     Name username = "";
 
-    List memory[(uint8_t)Memory_Types::Memory_Types_len] = {};
+    tinystl::unordered_set<tinystl::string> memory[(uint8_t)Memory_Types::Memory_Types_len] = {};
     /*
         void *hist;
         void *topics;
@@ -902,35 +809,5 @@ return "";
 }
 
 tinystl::string summary() {
-    List p;
-if (C.username.size()) {
-tinystl::string msg = "your name is ";
-msg.append(C.username.c_str(), C.username.c_str() + C.username.size());
-p.insert(msg);
-}
-
-if (C.age.size()) {
-tinystl::string msg = "you're ";
-msg.append(C.age.c_str(), C.age.c_str() + C.age.size());
-p.insert(msg);
-}
-
-if (C.has.location.size()) {
-tinystl::string msg = "you're in ";
-msg.append(C.has.location.c_str(), C.has.location.c_str() + C.has.location.size());
-p.insert(msg);
-}
-
-if ((uint8_t)C.has.job) {
-tinystl::string msg = "you're a ";
-const char* msg2 = Job_string[(uint8_t)C.has.job];
-msg.append(msg2, msg2+strlen(msg2));
-p.insert(msg);
-}
-
-
-/*
-    if D.job then p[#p + 1] = "you're " .. D.job end
-    if D.bday then p[#p + 1] = "your birthday is " .. D.bday end*/
-return "";
+    
 }
