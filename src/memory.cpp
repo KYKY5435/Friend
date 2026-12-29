@@ -84,7 +84,7 @@ enum class Event : uint8_t
     project
 };
 
-static constexpr char* Event_string[] = {
+static constexpr const char* Event_string[] = {
     "",
     "test",
     "exam",
@@ -129,7 +129,7 @@ enum class Job : uint8_t
     barista,
     cashier
 };
-static constexpr char* Job_string[] = {
+static constexpr const char* Job_string[] = {
     "",
     "student",
     "teacher",
@@ -172,7 +172,7 @@ enum class Pet : uint8_t
 };
 
 
-static constexpr char* Pet_string[] = 
+static constexpr const char* Pet_string[] = 
 {
     "",
     "dog",
@@ -220,7 +220,7 @@ enum class Relative : uint8_t
     husband
 };
 
-static constexpr char* Relatives_string[] = 
+static constexpr const char* Relatives_string[] = 
 {
     "",
     "friend", // note IS friend
