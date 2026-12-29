@@ -44,6 +44,7 @@ struct Date
     uint8_t day = 0;
     uint8_t month = 0;
     uint8_t year = 0;
+    tinystl::string string;
 };
 
 struct Mood
