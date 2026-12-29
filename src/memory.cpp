@@ -1,17 +1,13 @@
-#include <graphx.h>
-#include <keypadc.h>
 #include <debug.h>
 #include <tice.h>
 #include <string.h>
 #include <math.h>
 #include <stdint.h>
-#include <fileioc.h>
 #include <ctype.h>
 #include <sys/util.h>
 
 #include <stdbool.h>
 
-#include "appvar_lengths.h"
 #include "appvar.h"
 
 #include "basis/array.cpp"
