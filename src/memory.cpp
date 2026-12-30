@@ -192,6 +192,7 @@ enum class Relative : uint8_t
 {
     none = 0,
     Friend, // note not friend
+    best_friend,
     bestie,
     bff,
     brother,
@@ -217,6 +218,7 @@ static constexpr const char *Relatives_string[] =
     {
         "",
         "friend", // note IS friend
+        "best friend",
         "bestie",
         "bff",
         "brother",
@@ -270,21 +272,6 @@ struct Future_Event
     Date date;
 };
 
-struct Pets
-{
-    Pet favorite;
-    uint24_t amount = 0;
-    // uint24_t amount_dead = 0;
-    Name favorite_name = "";
-};
-
-struct Relatives
-{
-    Relative favorite;
-    Name favorite_name = "";
-    uint8_t amount = 0;
-};
-
 struct Has
 {
     Job job;
@@ -293,7 +280,8 @@ struct Has
     Mood mood;
     //<type of pet, name of pet>
     tinystl::unordered_map<Pet, tinystl::string> pets;
-    Relatives relative;
+    //<type of relative, name of relative>
+    tinystl::unordered_map<Relative, tinystl::string> relative;
     List likes;
     List dislikes;
     //<activity, detail (favorite part of activity etc idk how to explain this.)>
@@ -981,6 +969,7 @@ tinystl::string summary()
             p.insert(msg);
         }
     }
+
     if (C.has.pets.size())
     {
         for (const auto &entry : C.has.pets)
@@ -999,11 +988,32 @@ const char* pet_type = Pet_string[(uint8_t)entry.first];
         }
     }
 
+        if (C.has.relative.size())
+    {
+        for (const auto &entry : C.has.relative)
+        {
+            tinystl::string msg = "your ";
+const char* relative_type = Relative_string[(uint8_t)entry.first];
+                msg.append(relative_type, relative_type + strlen(relative_type));
+
+
+            if (entry.second.size()) {
+                const char* ismsg = " is ";
+                msg.append(ismsg, ismsg + 4);
+                msg.append(entry.second.c_str(), entry.second.c_str() + entry.second.size());
+}
+            p.insert(msg);
+        }
+    }
     /*
-for _, f in ipairs(keysLike("rel")) do
-    local r = (f[1] == "bestfriend") and "best friend" or f[1]
-    p[#p + 1] = "your " .. r .. " is " .. f[2]
-  end
+local pl = listGet("playing")
+  if #pl > 0 then p[#p + 1] = "you're playing " .. andJoin(pl) end
+  local wa = listGet("watching")
+  if #wa > 0 then p[#p + 1] = "you're into " .. andJoin(wa) end
+  local gl = listGet("goals")
+  if #gl > 0 then p[#p + 1] = "your goal is " .. gl[1] end
+  if #listGet("todo") > 0 then p[#p + 1] = "you have " .. #listGet("todo") .. " thing(s) on your list" end
+  if #listGet("notes") > 0 then p[#p + 1] = "i'm keeping " .. #listGet("notes") .. " note(s) for you" end
     */
     return "";
 }
