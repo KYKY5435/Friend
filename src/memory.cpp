@@ -292,7 +292,7 @@ struct Has
     Future_Event future_event;
     Mood mood;
     //<type of pet, name of pet>
-    List2D pets;
+    tinystl::unordered_map<Pet, tinystl::string> pets;
     Relatives relative;
     List likes;
     List dislikes;
@@ -353,6 +353,7 @@ tinystl::string recall(tinystl::string topic, tinystl::string norm /*normalized 
 tinystl::string pick(const char *const *option_array, const size_t size);
 // return summary of memory (up to 7 memories returned)
 tinystl::string summary();
+tinystl::string andJoin(const List &table);
 
 // hooks filled in by the knowledge module
 // const char *EXT = {}, *KBX = {};
@@ -980,11 +981,29 @@ tinystl::string summary()
             p.insert(msg);
         }
     }
+    if (C.has.pets.size())
+    {
+        for (const auto &entry : C.has.pets)
+        {
+            tinystl::string msg = "you have a ";
+const char* pet_type = Pet_string[(uint8_t)entry.first];
+                msg.append(pet_type, pet_type + strlen(pet_type));
+
+
+            if (entry.second.size()) {
+                const char* ismsg = " named ";
+                msg.append(ismsg, ismsg + 7);
+                msg.append(entry.second.c_str(), entry.second.c_str() + entry.second.size());
+}
+            p.insert(msg);
+        }
+    }
 
     /*
-      for _, f in ipairs(keysLike("fav")) do p[#p + 1] = "your favorite " .. f[1] .. " is " .. f[2] end
-      for _, f in ipairs(keysLike("pet")) do p[#p + 1] = "you have a " .. f[1] .. (f[2] ~= "" and (" named " .. f[2]) or "") end
-      for _, f in ipairs(keysLike("rel")) do
+for _, f in ipairs(keysLike("rel")) do
+    local r = (f[1] == "bestfriend") and "best friend" or f[1]
+    p[#p + 1] = "your " .. r .. " is " .. f[2]
+  end
     */
     return "";
 }
