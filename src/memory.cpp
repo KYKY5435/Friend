@@ -214,7 +214,7 @@ enum class Relative : uint8_t
     husband
 };
 
-static constexpr const char *Relatives_string[] =
+static constexpr const char *Relative_string[] =
     {
         "",
         "friend", // note IS friend
@@ -288,9 +288,15 @@ struct Has
     List2D favorites;
     Name location = "";
     Date birthday;
-    Played played;
-    Played watched;
+    List played;
+    List watched;
     Played wishlist;
+
+    List goals;
+    List notes;
+    List list;
+    List reminders;
+    List words_def, moments, topics, learnt, taught_replies;
 };
 
 struct Chat
@@ -797,7 +803,7 @@ tinystl::string forgetWhat(tinystl::string topic)
     // note
     if (find_text_single(what, "note"))
     {
-        C.memory[(uint8_t)Memory_Types::notes].clear();
+        C.has.notes.clear();
         return "okay, i tore up all your notes.";
     }
     // list
@@ -810,14 +816,14 @@ tinystl::string forgetWhat(tinystl::string topic)
         };
         if (find_text(what, filter, 4))
         {
-            C.memory[(uint8_t)Memory_Types::list].clear();
+            C.has.list.clear();
             return "your list is cleared.";
         }
     }
     // goal
     if (find_text_single(what, "goal"))
     {
-        C.memory[(uint8_t)Memory_Types::goals].clear();
+        C.has.goals.clear();
         return "okay, i forgot your goals.";
     }
 
@@ -841,7 +847,7 @@ tinystl::string forgetWhat(tinystl::string topic)
     // word
     if (find_text_single(what, "word"))
     {
-        C.memory[(uint8_t)Memory_Types::words_def].clear();
+        C.has.words_def.clear();
         return "okay, i forgot the words you taught me";
     }
     {
@@ -852,14 +858,14 @@ tinystl::string forgetWhat(tinystl::string topic)
         };
         if (find_text(what, filter, 3))
         {
-            C.memory[(uint8_t)Memory_Types::moments].clear();
+            C.has.moments.clear();
             return "okay, i forgot those moments.";
         }
     }
     // word
     if (find_text_single(what, "topic"))
     {
-        C.memory[(uint8_t)Memory_Types::topics].clear();
+        C.has.topics.clear();
         return "forgotten. i don't track what we talk about anymore.";
     }
 
@@ -870,7 +876,7 @@ tinystl::string forgetWhat(tinystl::string topic)
         };
         if (find_text(what, filter, 2))
         {
-            C.memory[(uint8_t)Memory_Types::learnt].clear();
+            C.has.learnt.clear();
             return "okay, i wiped everything i learned from your messages. fresh brain!";
         }
     }
@@ -882,7 +888,7 @@ tinystl::string forgetWhat(tinystl::string topic)
         };
         if (find_text(what, filter, 2))
         {
-            C.memory[(uint8_t)Memory_Types::taught_replies].clear();
+            C.hastaught_replies.clear();
             return "forgotten all the replies you taught me.";
         }
     }
@@ -1004,6 +1010,14 @@ const char* relative_type = Relative_string[(uint8_t)entry.first];
 }
             p.insert(msg);
         }
+    }
+
+    if (C.has.played.size())
+    {
+        tinystl::string msg = "you're playing ";
+        tinystl::string temp = andJoin(C.has.played);
+        msg.append(temp.c_str(), temp.c_str() + temp.size());
+        p.insert(msg);
     }
     /*
 local pl = listGet("playing")
