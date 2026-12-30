@@ -14,6 +14,7 @@
 
 #include "TINYSTL/string.h"
 #include "TINYSTL/unordered_set.h"
+#include "TINYSTL/unordered_map.h"
 
 const uint16_t closing_punct[] = {
     '!',
@@ -36,7 +37,7 @@ typedef struct
 } table_t;
 
 //-- memory pointers to memeory
-//not needee? const uint16_t *D = {};
+// not needee? const uint16_t *D = {};
 bool restored = false, booted = false;
 
 struct Date
@@ -81,7 +82,7 @@ enum class Event : uint8_t
     project
 };
 
-static constexpr const char* Event_string[] = {
+static constexpr const char *Event_string[] = {
     "",
     "test",
     "exam",
@@ -103,8 +104,7 @@ static constexpr const char* Event_string[] = {
     "tournament",
     "finals",
     "essay",
-    "project"
-};
+    "project"};
 
 enum class Job : uint8_t
 {
@@ -126,7 +126,7 @@ enum class Job : uint8_t
     barista,
     cashier
 };
-static constexpr const char* Job_string[] = {
+static constexpr const char *Job_string[] = {
     "",
     "student",
     "teacher",
@@ -143,8 +143,7 @@ static constexpr const char* Job_string[] = {
     "doctor",
     "driver",
     "barista",
-    "cashier"
-};
+    "cashier"};
 
 enum class Pet : uint8_t
 {
@@ -168,29 +167,26 @@ enum class Pet : uint8_t
     kitten
 };
 
-
-static constexpr const char* Pet_string[] = 
-{
-    "",
-    "dog",
-    "cat",
-    "fish",
-    "bird",
-    "hamster",
-    "rabbit",
-    "bunny",
-    "turtle",
-    "snake",
-    "lizard",
-    "parrot",
-    "horse",
-    "frog",
-    "gerbil",
-    "ferret",
-    "puppy",
-    "kitten"
-};
-
+static constexpr const char *Pet_string[] =
+    {
+        "",
+        "dog",
+        "cat",
+        "fish",
+        "bird",
+        "hamster",
+        "rabbit",
+        "bunny",
+        "turtle",
+        "snake",
+        "lizard",
+        "parrot",
+        "horse",
+        "frog",
+        "gerbil",
+        "ferret",
+        "puppy",
+        "kitten"};
 
 enum class Relative : uint8_t
 {
@@ -217,47 +213,47 @@ enum class Relative : uint8_t
     husband
 };
 
-static constexpr const char* Relatives_string[] = 
+static constexpr const char *Relatives_string[] =
+    {
+        "",
+        "friend", // note IS friend
+        "bestie",
+        "bff",
+        "brother",
+        "sister",
+        "mom",
+        "dad",
+        "mother",
+        "father",
+        "girlfriend",
+        "boyfriend",
+        "partner",
+        "crush",
+        "cousin",
+        "teacher",
+        "grandma",
+        "grandpa",
+        "roommate",
+        "wife",
+        "husband"};
+
+enum class Memory_Types : uint8_t
 {
-    "",
-    "friend", // note IS friend
-    "bestie",
-    "bff",
-    "brother",
-    "sister",
-    "mom",
-    "dad",
-    "mother",
-    "father",
-    "girlfriend",
-    "boyfriend",
-    "partner",
-    "crush",
-    "cousin",
-    "teacher",
-    "grandma",
-    "grandpa",
-    "roommate",
-    "wife",
-    "husband"
+    notes,
+    list,
+    goals,
+    reminders,
+    words_def,
+    moments,
+    topics,
+    learnt,
+    taught_replies,
+    Memory_Types_len
 };
-
-enum class Memory_Types : uint8_t {
-notes,
-list,
-goals,
-reminders,
-words_def,
-moments,
-topics,
-learnt,
-taught_replies,
-Memory_Types_len
-};
-
 
 using Name = tinystl::string;
 using List = tinystl::unordered_set<tinystl::string>;
+using List2D = tinystl::unordered_map<tinystl::string, tinystl::string>;
 
 struct Played
 {
@@ -266,7 +262,6 @@ struct Played
 
 struct Notes
 {
-    
 };
 
 struct Future_Event
@@ -290,22 +285,19 @@ struct Relatives
     uint8_t amount = 0;
 };
 
-struct Opinion 
-{
-Name name = "";
-};
-
 struct Has
 {
     Job job;
     Event event;
     Future_Event future_event;
     Mood mood;
-    Pets pets;
+    //<type of pet, name of pet>
+    List2D pets;
     Relatives relative;
-    Opinion likes;
-    Opinion dislikes;
-    Opinion favorites;
+    List likes;
+    List dislikes;
+    //<activity, detail (favorite part of activity etc idk how to explain this.)>
+    List2D favorites;
     Name location = "";
     Date birthday;
     Played played;
@@ -317,13 +309,13 @@ struct Chat
 {
     tinystl::string last_input;
     tinystl::string last_output;
-    //tinystl::string this_input;
-    //tinystl::string this_output;
+    // tinystl::string this_input;
+    // tinystl::string this_output;
 
     tinystl::string age = "";
 
     tinystl::string last_topic;
-    //tinystl::string this_topic;
+    // tinystl::string this_topic;
 
     Has has;
 
@@ -355,16 +347,16 @@ static Chat C;
 const char *find_text(const tinystl::string &input, const char *const *find_array, const size_t size);
 const char *find_text_single(const tinystl::string &input, const char *find);
 tinystl::string topicOf(const tinystl::string &input);
-tinystl::string norm(const tinystl::string& s);
+tinystl::string norm(const tinystl::string &s);
 tinystl::string forgetWhat(tinystl::string topic);
 tinystl::string recall(tinystl::string topic, tinystl::string norm /*normalized data?*/);
 tinystl::string pick(const char *const *option_array, const size_t size);
-//return summary of memory (up to 7 memories returned)
+// return summary of memory (up to 7 memories returned)
 tinystl::string summary();
 
 // hooks filled in by the knowledge module
-//const char *EXT = {}, *KBX = {};
-//wont be used → in C
+// const char *EXT = {}, *KBX = {};
+// wont be used → in C
 /*
 bool isalnum(unsigned char c)
 {
@@ -468,44 +460,54 @@ tinystl::string slug(const tinystl::string &s)
     return out;
 }
 
-tinystl::string norm(const tinystl::string& s) {
+tinystl::string norm(const tinystl::string &s)
+{
     tinystl::string out;
     out.reserve(s.size() + 2);
-    
-    //helper
-    auto append_char = [&](char c) {
+
+    // helper
+    auto append_char = [&](char c)
+    {
         out.append(&c, &c + 1);
     };
-    
+
     // " " .. s
     append_char(' ');
-    
-    //strips leading spaces
-    //gsub("^%s+", "")
-    bool last_was_space = true; 
-    
-    for (size_t i = 0; i < s.size(); ++i) {
+
+    // strips leading spaces
+    // gsub("^%s+", "")
+    bool last_was_space = true;
+
+    for (size_t i = 0; i < s.size(); ++i)
+    {
         unsigned char c = static_cast<unsigned char>(s.c_str()[i]);
-        
-        if (c == '\'') {
-            //gsub("'", "")
+
+        if (c == '\'')
+        {
+            // gsub("'", "")
             continue;
-        } else if (isalnum(c)) {
-            //s:lower() and %w
+        }
+        else if (isalnum(c))
+        {
+            // s:lower() and %w
             append_char(static_cast<char>(tolower(c)));
             last_was_space = false;
-        } else {
+        }
+        else
+        {
             // anything after is either whitespace (%s) or punctuation ([^%w%s])
             // → both become a single space (gsub("[^%w%s]", " "):gsub("%s+", " "))
-            if (!last_was_space) {
+            if (!last_was_space)
+            {
                 append_char(' ');
                 last_was_space = true;
             }
         }
     }
-    
+
     //" " .. s .. " "
-    if (!last_was_space || out.size() == 1) {
+    if (!last_was_space || out.size() == 1)
+    {
         // String ended with a word; add the trailing padding space
         // String was empty or contained only stripped characters: returns two spaces
         append_char(' ');
@@ -513,7 +515,6 @@ tinystl::string norm(const tinystl::string& s) {
     // if out.size() > 1 and last_was_space is true, a trailing space was already added when removing whitespace, → no need for extra space
     return out;
 }
-
 
 void memory()
 {
@@ -537,60 +538,64 @@ tinystl::string brain(tinystl::string input)
     5. pull from appvars (FDOUT)
     6. dictionary if nothing else
     */
-   dbg_printf("input %s", input.c_str());
+    dbg_printf("input %s", input.c_str());
 
-//set vars
+    // set vars
     input = trim_big(input);
     tinystl::string s = norm(input);
 
-    //tinystl::string subject = ;
+    // tinystl::string subject = ;
     dbg_printf("input %s", input.c_str());
     tinystl::string topic = topicOf(input);
-//forget
-    if (tinystl::string m = forgetWhat(input); m.size()) {
+    // forget
+    if (tinystl::string m = forgetWhat(input); m.size())
+    {
         return m;
     }
 
-
-{
-if (find_text_single(input, "stop being")) {
-const char *filter[] = {
-"clingy",
-"possessive",
-"jealous",
-    };
-    if (find_text(input, filter, 3)) {
-const char *options[] = {"okay okay, i'll dial it down. i just like you, that's all.", "got it. i'll chill. (still your biggest fan, though.)", "message received. less clingy. more cool. watch me."};
-        return pick(options,3);
+    {
+        if (find_text_single(input, "stop being"))
+        {
+            const char *filter[] = {
+                "clingy",
+                "possessive",
+                "jealous",
+            };
+            if (find_text(input, filter, 3))
+            {
+                const char *options[] = {"okay okay, i'll dial it down. i just like you, that's all.", "got it. i'll chill. (still your biggest fan, though.)", "message received. less clingy. more cool. watch me."};
+                return pick(options, 3);
+            }
+        }
     }
-}
-}
 
-{
-const char *filter[] = {
-"be more clingy",
-"be more possessive",
-"be clingier",
-    };
-    if (find_text(input, filter, 3)) {
-const char *options[] = {"more clingy? you asked for it. :3", "okay! i'll be extra. you're mine. (joking. mostly.)"};
-        return pick(options,2);
+    {
+        const char *filter[] = {
+            "be more clingy",
+            "be more possessive",
+            "be clingier",
+        };
+        if (find_text(input, filter, 3))
+        {
+            const char *options[] = {"more clingy? you asked for it. :3", "okay! i'll be extra. you're mine. (joking. mostly.)"};
+            return pick(options, 2);
+        }
     }
-}
 
-//recall
+    // recall
 
-if (tinystl::string m = recall(input, s); m.size()) {
+    if (tinystl::string m = recall(input, s); m.size())
+    {
         return m;
     }
-
 
     return "";
     //
 }
 
-tinystl::string pick(const char *const *option_array, const size_t size) {
-    size_t randSelect = randInt(0,size-1);
+tinystl::string pick(const char *const *option_array, const size_t size)
+{
+    size_t randSelect = randInt(0, size - 1);
     return option_array[randSelect];
 }
 
@@ -673,12 +678,6 @@ tinystl::string topicOf(const tinystl::string &input)
     return best; // empty if no topic
 }
 
-
-
-
-
-
-
 tinystl::string forgetWhat(tinystl::string topic)
 {
     const char *topic_c_str = topic.c_str();
@@ -705,233 +704,313 @@ tinystl::string forgetWhat(tinystl::string topic)
             what = m;
         }
     }
-    
-//should return pointers later
+
+    // should return pointers later
 
     // what:find("everything") or what == "all" or what:find("memory") or what:find("memories") then
     if (find_text_single(what, "everything") || strcmp(what, "all") == 0 || find_text_single(what, "memory") || find_text_single(what, "memories"))
         return "@confirm@are you sure? that wipes everything i know about you. type yes to wipe it, or no to keep it.";
-    //if what:find("name") and what:find("your")
-    if (find_text_single(what, "name") && find_text_single(what, "your")) {
+    // if what:find("name") and what:find("your")
+    if (find_text_single(what, "name") && find_text_single(what, "your"))
+    {
         C.palname = "";
         return "okay, i'm just Companion again.";
     }
-    if (find_text_single(what, "name")) {
+    if (find_text_single(what, "name"))
+    {
         C.username = "";
         return "poof. i forgot your name. you can tell me again whenever.";
     }
-    if (find_text_single(what, "age") || find_text_single(what, "old")) {
+    if (find_text_single(what, "age") || find_text_single(what, "old"))
+    {
         C.age = 0;
         return "forgotten. i don't know how old you are anymore.";
     }
-    if (find_text_single(what, "like")) {
+    if (find_text_single(what, "like"))
+    {
         C.has.likes = {};
         return "okay, i forgot what you like.";
     }
-    if (find_text_single(what, "hate") || find_text_single(what, "dislike")) {
+    if (find_text_single(what, "hate") || find_text_single(what, "dislike"))
+    {
         C.has.dislikes = {};
         return "okay, i forgot what you dislike.";
     }
-    if (find_text_single(what, "pet")) {
+    if (find_text_single(what, "pet"))
+    {
         C.has.pets = {};
         return "forgotten. i don't know about your pets anymore.";
     }
-{
-const char *filter[] = {
-"friend",
-"people",
-"family",
-    };
-    if (find_text(what, filter, 3)) {
-        C.has.relative = {};
-        return "okay, i forgot the people you told me about.";
+    {
+        const char *filter[] = {
+            "friend",
+            "people",
+            "family",
+        };
+        if (find_text(what, filter, 3))
+        {
+            C.has.relative = {};
+            return "okay, i forgot the people you told me about.";
+        }
     }
-}
 
     //("favorite") no british people
-    if (find_text_single(what, "favorite")) {
+    if (find_text_single(what, "favorite"))
+    {
         C.has.favorites = {};
         return "gone. i forgot your favorites.";
     }
 
-{
-const char *filter[] = {
-"city",
-"home",
-"live",
-"location"
-    };
-    if (find_text(what, filter, 4)) {
-        C.has.location = {};
-        return "forgotten. i don't know where you live.";
+    {
+        const char *filter[] = {
+            "city",
+            "home",
+            "live",
+            "location"};
+        if (find_text(what, filter, 4))
+        {
+            C.has.location = {};
+            return "forgotten. i don't know where you live.";
+        }
     }
-}
-{
-const char *filter[] = {
-"work",
-"school",
-"job",
-    };
-    if (find_text(what, filter, 3)) {
-        C.has.job = {};
-        return "forgotten. i don't know what you do.";
+    {
+        const char *filter[] = {
+            "work",
+            "school",
+            "job",
+        };
+        if (find_text(what, filter, 3))
+        {
+            C.has.job = {};
+            return "forgotten. i don't know what you do.";
+        }
     }
-}
-//what:find("mood") or what:find("feeling")
-    
-{
-const char *filter[] = {
-"mood",
-"feeling",
-    };
-    if (find_text(what, filter, 2)) {
-        C.has.mood = {};
-        return "okay, i forgot how you were feeling.";
-    }
-}
+    // what:find("mood") or what:find("feeling")
 
-    if (find_text_single(what, "birthday")) {
+    {
+        const char *filter[] = {
+            "mood",
+            "feeling",
+        };
+        if (find_text(what, filter, 2))
+        {
+            C.has.mood = {};
+            return "okay, i forgot how you were feeling.";
+        }
+    }
+
+    if (find_text_single(what, "birthday"))
+    {
         C.has.favorites = {};
         return "forgotten. i don't have your birthday anymore.";
     }
-//note list goals
-//note
-if (find_text_single(what, "note")) {
+    // note list goals
+    // note
+    if (find_text_single(what, "note"))
+    {
         C.memory[(uint8_t)Memory_Types::notes].clear();
         return "okay, i tore up all your notes.";
     }
-//list
-{
-const char *filter[] = {
-"list",
-"todo",
-"remainder",
-"task",
-    };
-    if (find_text(what, filter, 4)) {
-C.memory[(uint8_t)Memory_Types::list].clear();
-        return "your list is cleared.";
+    // list
+    {
+        const char *filter[] = {
+            "list",
+            "todo",
+            "remainder",
+            "task",
+        };
+        if (find_text(what, filter, 4))
+        {
+            C.memory[(uint8_t)Memory_Types::list].clear();
+            return "your list is cleared.";
+        }
     }
-}
-//goal
-if (find_text_single(what, "goal")) {
+    // goal
+    if (find_text_single(what, "goal"))
+    {
         C.memory[(uint8_t)Memory_Types::goals].clear();
         return "okay, i forgot your goals.";
     }
 
-{
-const char *filter[] = {
-"game",
-"show",
-"movie",
-"watch",
-"play",
-"wishlist",
-    };
-    if (find_text(what, filter, 6)) {
-        C.has.played = {};
-        C.has.watched = {}; 
-        C.has.wishlist = {};
-        return "forgotten. i don't know what you play or watch anymore.";
+    {
+        const char *filter[] = {
+            "game",
+            "show",
+            "movie",
+            "watch",
+            "play",
+            "wishlist",
+        };
+        if (find_text(what, filter, 6))
+        {
+            C.has.played = {};
+            C.has.watched = {};
+            C.has.wishlist = {};
+            return "forgotten. i don't know what you play or watch anymore.";
+        }
     }
-}
-//word
-if (find_text_single(what, "word")) {
+    // word
+    if (find_text_single(what, "word"))
+    {
         C.memory[(uint8_t)Memory_Types::words_def].clear();
         return "okay, i forgot the words you taught me";
     }
-{
-const char *filter[] = {
-"moment",
-"last time",
-"what i did",
-    };
-    if (find_text(what, filter, 3)) {
-C.memory[(uint8_t)Memory_Types::moments].clear();
-        return "okay, i forgot those moments.";
+    {
+        const char *filter[] = {
+            "moment",
+            "last time",
+            "what i did",
+        };
+        if (find_text(what, filter, 3))
+        {
+            C.memory[(uint8_t)Memory_Types::moments].clear();
+            return "okay, i forgot those moments.";
+        }
     }
-}
-//word
-if (find_text_single(what, "topic")) {
+    // word
+    if (find_text_single(what, "topic"))
+    {
         C.memory[(uint8_t)Memory_Types::topics].clear();
         return "forgotten. i don't track what we talk about anymore.";
     }
 
-{
-const char *filter[] = {
-"learnt",
-"learn",
-    };
-    if (find_text(what, filter, 2)) {
-C.memory[(uint8_t)Memory_Types::learnt].clear();
-        return "okay, i wiped everything i learned from your messages. fresh brain!";
+    {
+        const char *filter[] = {
+            "learnt",
+            "learn",
+        };
+        if (find_text(what, filter, 2))
+        {
+            C.memory[(uint8_t)Memory_Types::learnt].clear();
+            return "okay, i wiped everything i learned from your messages. fresh brain!";
+        }
     }
-}
 
-{
-const char *filter[] = {
-"taught",
-"teach",
-    };
-    if (find_text(what, filter, 2)) {
-C.memory[(uint8_t)Memory_Types::taught_replies].clear();
-        return "forgotten all the replies you taught me.";
+    {
+        const char *filter[] = {
+            "taught",
+            "teach",
+        };
+        if (find_text(what, filter, 2))
+        {
+            C.memory[(uint8_t)Memory_Types::taught_replies].clear();
+            return "forgotten all the replies you taught me.";
+        }
     }
+
+    return "hmm, i'm not sure what that is. try forget my name, forget my likes, forget my notes, or forget everything.";
 }
 
-    return  "hmm, i'm not sure what that is. try forget my name, forget my likes, forget my notes, or forget everything.";
-}
-
-
-
-
-tinystl::string recall(tinystl::string topic, tinystl::string norm) {
+tinystl::string recall(tinystl::string topic, tinystl::string norm)
 {
-const char *filter[] = {
-"what do you know",
-"what do you remember",
-"tell me what you know",
-"what have i told you",
-    };
-    if (find_text(norm, filter, 4)) {
+    {
+        const char *filter[] = {
+            "what do you know",
+            "what do you remember",
+            "tell me what you know",
+            "what have i told you",
+        };
+        if (find_text(norm, filter, 4))
+        {
 
-        return "";
+            return "";
+        }
     }
+
+    return "";
 }
 
-return "";
-}
-
-tinystl::string summary() {
+tinystl::string summary()
+{
     List p;
-if (C.username.size()) {
-tinystl::string msg = "your name is ";
-msg.append(C.username.c_str(), C.username.c_str() + C.username.size());
-p.insert(msg);
+    if (C.username.size())
+    {
+        tinystl::string msg = "your name is ";
+        msg.append(C.username.c_str(), C.username.c_str() + C.username.size());
+        p.insert(msg);
+    }
+
+    if (C.age.size())
+    {
+        tinystl::string msg = "you're ";
+        msg.append(C.age.c_str(), C.age.c_str() + C.age.size());
+        p.insert(msg);
+    }
+
+    if (C.has.location.size())
+    {
+        tinystl::string msg = "you're in ";
+        msg.append(C.has.location.c_str(), C.has.location.c_str() + C.has.location.size());
+        p.insert(msg);
+    }
+
+    if ((uint8_t)C.has.job)
+    {
+        tinystl::string msg = "you're a ";
+        const char *msg2 = Job_string[(uint8_t)C.has.job];
+        msg.append(msg2, msg2 + strlen(msg2));
+        p.insert(msg);
+    }
+
+    if (C.has.likes.size())
+    {
+        tinystl::string msg = "you like ";
+        tinystl::string temp = andJoin(C.has.likes);
+        msg.append(temp.c_str(), temp.c_str() + temp.size());
+        p.insert(msg);
+    }
+
+    if (C.has.dislikes.size())
+    {
+        tinystl::string msg = "you're not into ";
+        tinystl::string temp = andJoin(C.has.dislikes);
+        msg.append(temp.c_str(), temp.c_str() + temp.size());
+        p.insert(msg);
+    }
+
+    if (C.has.favorites.size())
+    {
+        for (const auto &entry : C.has.favorites)
+        {
+            tinystl::string msg = "your favorite ";
+            msg.append(entry.first.c_str(), entry.first.c_str() + entry.first.size());
+            msg.append(" is ", " is " + 4);
+            msg.append(entry.second.c_str(), entry.second.c_str() + entry.second.size());
+            p.insert(msg);
+        }
+    }
+
+    /*
+      for _, f in ipairs(keysLike("fav")) do p[#p + 1] = "your favorite " .. f[1] .. " is " .. f[2] end
+      for _, f in ipairs(keysLike("pet")) do p[#p + 1] = "you have a " .. f[1] .. (f[2] ~= "" and (" named " .. f[2]) or "") end
+      for _, f in ipairs(keysLike("rel")) do
+    */
+    return "";
 }
 
-if (C.age.size()) {
-tinystl::string msg = "you're ";
-msg.append(C.age.c_str(), C.age.c_str() + C.age.size());
-p.insert(msg);
-}
+tinystl::string andJoin(const List &table)
+{
+    size_t count = table.size();
+    size_t index = 0;
+    tinystl::string output;
 
-if (C.has.location.size()) {
-tinystl::string msg = "you're in ";
-msg.append(C.has.location.c_str(), C.has.location.c_str() + C.has.location.size());
-p.insert(msg);
-}
-
-if ((uint8_t)C.has.job) {
-tinystl::string msg = "you're a ";
-const char* msg2 = Job_string[(uint8_t)C.has.job];
-msg.append(msg2, msg2+strlen(msg2));
-p.insert(msg);
-}
-
-
-/*
-    if D.job then p[#p + 1] = "you're " .. D.job end
-    if D.bday then p[#p + 1] = "your birthday is " .. D.bday end*/
-return "";
+    for (const auto &item : table)
+    {
+        if (index > 0)
+        {
+            if (index + 1 == count)
+            {
+                const char *sep = " and ";
+                output.append(sep, sep + 5);
+            }
+            else
+            {
+                const char *sep = ", ";
+                output.append(sep, sep + 2);
+            }
+        }
+        output.append(item.c_str(), item.c_str() + item.size());
+        ++index;
+    }
+    return output;
 }
