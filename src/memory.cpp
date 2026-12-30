@@ -973,8 +973,9 @@ tinystl::string summary()
         for (const auto &entry : C.has.favorites)
         {
             tinystl::string msg = "your favorite ";
-            msg.append(entry.first.c_str(), entry.first.c_str() + entry.first.size());
-            msg.append(" is ", " is " + 4);
+                msg.append(entry.first.c_str(), entry.first.c_str() + entry.first.size());
+            const char* ismsg = " is ";
+            msg.append(ismsg, ismsg + 4);
             msg.append(entry.second.c_str(), entry.second.c_str() + entry.second.size());
             p.insert(msg);
         }
