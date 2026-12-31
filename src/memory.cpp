@@ -6,6 +6,8 @@
 #include <ctype.h>
 #include <sys/util.h>
 
+#include <string>
+
 #include <stdbool.h>
 
 #include "appvar.h"
@@ -275,9 +277,9 @@ struct Future_Event
 struct Has
 {
     Job job;
-    Event event;
+    tinystl::string event;
     Future_Event future_event;
-    Mood mood;
+    tinystl::string mood;
     //<type of pet, name of pet>
     tinystl::unordered_map<Pet, tinystl::string> pets;
     //<type of relative, name of relative>
@@ -723,17 +725,17 @@ tinystl::string forgetWhat(tinystl::string topic)
     }
     if (find_text_single(what, "like"))
     {
-        C.has.likes = {};
+        C.has.likes.clear();
         return "okay, i forgot what you like.";
     }
     if (find_text_single(what, "hate") || find_text_single(what, "dislike"))
     {
-        C.has.dislikes = {};
+        C.has.dislikes.clear();
         return "okay, i forgot what you dislike.";
     }
     if (find_text_single(what, "pet"))
     {
-        C.has.pets = {};
+        C.has.pets.clear();
         return "forgotten. i don't know about your pets anymore.";
     }
     {
@@ -744,7 +746,7 @@ tinystl::string forgetWhat(tinystl::string topic)
         };
         if (find_text(what, filter, 3))
         {
-            C.has.relative = {};
+            C.has.relative.clear();;
             return "okay, i forgot the people you told me about.";
         }
     }
@@ -752,7 +754,7 @@ tinystl::string forgetWhat(tinystl::string topic)
     //("favorite") no british people
     if (find_text_single(what, "favorite"))
     {
-        C.has.favorites = {};
+        C.has.favorites.clear();
         return "gone. i forgot your favorites.";
     }
 
@@ -764,7 +766,7 @@ tinystl::string forgetWhat(tinystl::string topic)
             "location"};
         if (find_text(what, filter, 4))
         {
-            C.has.location = {};
+            C.has.location.clear();
             return "forgotten. i don't know where you live.";
         }
     }
@@ -789,14 +791,14 @@ tinystl::string forgetWhat(tinystl::string topic)
         };
         if (find_text(what, filter, 2))
         {
-            C.has.mood = {};
+            C.has.mood.clear();
             return "okay, i forgot how you were feeling.";
         }
     }
 
     if (find_text_single(what, "birthday"))
     {
-        C.has.favorites = {};
+        C.has.favorites.clear();
         return "forgotten. i don't have your birthday anymore.";
     }
     // note list goals
@@ -838,9 +840,8 @@ tinystl::string forgetWhat(tinystl::string topic)
         };
         if (find_text(what, filter, 6))
         {
-            C.has.played = {};
-            C.has.watched = {};
-            C.has.wishlist = {};
+            C.has.played.clear();
+            C.has.watched.clear();
             return "forgotten. i don't know what you play or watch anymore.";
         }
     }
@@ -888,7 +889,7 @@ tinystl::string forgetWhat(tinystl::string topic)
         };
         if (find_text(what, filter, 2))
         {
-            C.hastaught_replies.clear();
+            C.has.taught_replies.clear();
             return "forgotten all the replies you taught me.";
         }
     }
@@ -950,7 +951,7 @@ tinystl::string summary()
     if (C.has.likes.size())
     {
         tinystl::string msg = "you like ";
-        tinystl::string temp = andJoin(C.has.likes);
+        const tinystl::string temp = andJoin(C.has.likes);
         msg.append(temp.c_str(), temp.c_str() + temp.size());
         p.insert(msg);
     }
@@ -958,7 +959,7 @@ tinystl::string summary()
     if (C.has.dislikes.size())
     {
         tinystl::string msg = "you're not into ";
-        tinystl::string temp = andJoin(C.has.dislikes);
+        const tinystl::string temp = andJoin(C.has.dislikes);
         msg.append(temp.c_str(), temp.c_str() + temp.size());
         p.insert(msg);
     }
@@ -968,8 +969,8 @@ tinystl::string summary()
         for (const auto &entry : C.has.favorites)
         {
             tinystl::string msg = "your favorite ";
-                msg.append(entry.first.c_str(), entry.first.c_str() + entry.first.size());
-            const char* ismsg = " is ";
+            msg.append(entry.first.c_str(), entry.first.c_str() + entry.first.size());
+            const char *ismsg = " is ";
             msg.append(ismsg, ismsg + 4);
             msg.append(entry.second.c_str(), entry.second.c_str() + entry.second.size());
             p.insert(msg);
@@ -981,33 +982,33 @@ tinystl::string summary()
         for (const auto &entry : C.has.pets)
         {
             tinystl::string msg = "you have a ";
-const char* pet_type = Pet_string[(uint8_t)entry.first];
-                msg.append(pet_type, pet_type + strlen(pet_type));
+            const char *pet_type = Pet_string[(uint8_t)entry.first];
+            msg.append(pet_type, pet_type + strlen(pet_type));
 
-
-            if (entry.second.size()) {
-                const char* ismsg = " named ";
+            if (entry.second.size())
+            {
+                const char *ismsg = " named ";
                 msg.append(ismsg, ismsg + 7);
                 msg.append(entry.second.c_str(), entry.second.c_str() + entry.second.size());
-}
+            }
             p.insert(msg);
         }
     }
 
-        if (C.has.relative.size())
+    if (C.has.relative.size())
     {
         for (const auto &entry : C.has.relative)
         {
             tinystl::string msg = "your ";
-const char* relative_type = Relative_string[(uint8_t)entry.first];
-                msg.append(relative_type, relative_type + strlen(relative_type));
+            const char *relative_type = Relative_string[(uint8_t)entry.first];
+            msg.append(relative_type, relative_type + strlen(relative_type));
 
-
-            if (entry.second.size()) {
-                const char* ismsg = " is ";
+            if (entry.second.size())
+            {
+                const char *ismsg = " is ";
                 msg.append(ismsg, ismsg + 4);
                 msg.append(entry.second.c_str(), entry.second.c_str() + entry.second.size());
-}
+            }
             p.insert(msg);
         }
     }
@@ -1015,19 +1016,59 @@ const char* relative_type = Relative_string[(uint8_t)entry.first];
     if (C.has.played.size())
     {
         tinystl::string msg = "you're playing ";
-        tinystl::string temp = andJoin(C.has.played);
+        const tinystl::string temp = andJoin(C.has.played);
         msg.append(temp.c_str(), temp.c_str() + temp.size());
         p.insert(msg);
     }
+
+    if (C.has.watched.size())
+    {
+        tinystl::string msg = "you're into ";
+        const tinystl::string temp = andJoin(C.has.watched);
+        msg.append(temp.c_str(), temp.c_str() + temp.size());
+        p.insert(msg);
+    }
+
+    if (C.has.goals.size())
+    {
+        tinystl::string msg = "you're goal is ";
+        const tinystl::string temp = andJoin(C.has.goals);
+        msg.append(temp.c_str(), temp.c_str() + temp.size());
+        p.insert(msg);
+    }
+
+    if (C.has.list.size())
+    {
+        tinystl::string msg = "you're have ";
+        const char* temp2 = " thing(s) on your list";
+        const tinystl::string temp = std::to_string(C.has.list.size()).c_str();
+        msg.append(temp.c_str(), temp.c_str() + temp.size());
+        msg.append(temp2, temp2 + 22);
+        p.insert(msg);
+    }
+
+    if (C.has.notes.size())
+    {
+        tinystl::string msg = "i'm keeping ";
+        const char* temp2 = " note(s) for you";
+        const tinystl::string temp = std::to_string(C.has.notes.size()).c_str();
+        msg.append(temp.c_str(), temp.c_str() + temp.size());
+        msg.append(temp2, temp2 + 16);
+        p.insert(msg);
+    }
+
+    if (C.has.event.size())
+    {
+        tinystl::string msg = "you mentioned a ";
+        msg.append(C.has.event.c_str(), C.has.event.c_str() + C.has.event.size());
+        p.insert(msg);
+    }
     /*
-local pl = listGet("playing")
-  if #pl > 0 then p[#p + 1] = "you're playing " .. andJoin(pl) end
-  local wa = listGet("watching")
-  if #wa > 0 then p[#p + 1] = "you're into " .. andJoin(wa) end
-  local gl = listGet("goals")
-  if #gl > 0 then p[#p + 1] = "your goal is " .. gl[1] end
-  if #listGet("todo") > 0 then p[#p + 1] = "you have " .. #listGet("todo") .. " thing(s) on your list" end
-  if #listGet("notes") > 0 then p[#p + 1] = "i'm keeping " .. #listGet("notes") .. " note(s) for you" end
+  if D.event then p[#p + 1] = "you mentioned a " .. D.event end
+  if D.mood then p[#p + 1] = "you were feeling " .. D.mood .. " last time" end
+  if #p == 0 then
+    return "not much yet! tell me about you: my name is..., i like..., my favorite color is..."
+  end
     */
     return "";
 }
